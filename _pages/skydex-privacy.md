@@ -11,11 +11,13 @@ permalink: /skydex/privacy/
 
 # Skydex Privacy Policy
 
-This policy covers Skydex – Pixel Weather Dex, published by rakTech LLC for Apple devices and Android. Updated November 18, 2026.
+This policy covers Skydex – Pixel Weather Dex, published by rakTech LLC for Apple devices and Android. Updated December 7, 2026.
 
 ## Weather and sightings
 
-Skydex uses the location you select or, with your permission, your device’s location to look up the forecast and determine which Pokémon appear. Forecast requests use coordinates. Weather services include Apple WeatherKit and WeatherAPI.com. You can change location access in your device settings.
+Skydex uses the location you select or, with your permission, your device’s precise or approximate location to look up the forecast and determine which Pokémon appear. Forecast requests send latitude and longitude to the Skydex weather service. Weather providers include Apple WeatherKit and WeatherAPI.com.
+
+On Android, if you turn on **Background Location Updates** and grant background location permission, Skydex can access your location even when the app is closed or not in use. This keeps local forecasts, widgets, weather encounters and any alerts you enable up to date. You can turn off Background Location Updates in Skydex Settings or change location access in Android Settings.
 
 A saved sighting can include the Pokémon, the time and the coordinates where you found it. Skydex stores Dex progress on your device. On supported Apple devices, it can also sync through iCloud. When you use account sync, Skydex stores Dex and sighting records associated with your account.
 
