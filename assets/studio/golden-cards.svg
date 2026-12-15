@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 440">
+  <defs>
+    <pattern id="cards" width="106" height="142" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+      <g fill="none" stroke="#ffedb5">
+        <rect x="10" y="10" width="86" height="122" rx="9" stroke-width="2" opacity=".24"/>
+        <rect x="16" y="16" width="74" height="110" rx="5" opacity=".17"/>
+        <path d="M33 24h40M33 118h40" opacity=".22"/>
+        <path d="m53 47 24 24-24 24-24-24Z" opacity=".22"/>
+      </g>
+      <path fill="#ffedb5" fill-rule="evenodd" opacity=".24" d="m53 53 18 18-18 18-18-18Zm0 9-9 9 9 9 9-9Z"/>
+    </pattern>
+    <path id="glint" fill="#fff4ca" d="M0-14C1-3 3-1 11 0 3 1 1 3 0 14-1 3-3 1-11 0-3-1-1-3 0-14Z"/>
+  </defs>
+  <rect width="800" height="440" fill="url(#cards)"/>
+  <g opacity=".65">
+    <use xlink:href="#glint" transform="translate(214 58) scale(.8)"/>
+    <use xlink:href="#glint" transform="translate(250 36) scale(.35)"/>
+    <use xlink:href="#glint" transform="translate(581 49)"/>
+    <use xlink:href="#glint" transform="translate(602 66) scale(.4)"/>
+    <use xlink:href="#glint" transform="translate(753 182) scale(.75)"/>
+    <use xlink:href="#glint" transform="translate(146 302)"/>
+  </g>
+</svg>

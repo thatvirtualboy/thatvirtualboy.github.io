@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 440">
+  <defs>
+    <g id="cloud" fill="#eaf8ff">
+      <path d="M8 16h13V0h68v16h13q8 0 8 8v12q0 8-8 8H8q-8 0-8-8V24q0-8 8-8Z"/>
+      <rect y="34" width="110" height="10" rx="5" fill="#a9d8ff" opacity=".4"/>
+    </g>
+  </defs>
+  <g fill="#ffedb5" transform="translate(684 69)">
+    <circle r="96" opacity=".07"/>
+    <circle r="71" opacity=".13"/>
+    <circle r="49" opacity=".52"/>
+  </g>
+  <use xlink:href="#cloud" transform="translate(62 48) scale(1.15)" opacity=".15"/>
+  <use xlink:href="#cloud" transform="translate(347 11) scale(.75)" opacity=".13"/>
+  <use xlink:href="#cloud" transform="translate(480 64) scale(.95)" opacity=".21"/>
+  <use xlink:href="#cloud" transform="translate(618 57) scale(1.2)" opacity=".42"/>
+  <use xlink:href="#cloud" transform="translate(775 16) scale(.8)" opacity=".22"/>
+  <use xlink:href="#cloud" transform="translate(195 136) scale(1.4)" opacity=".18"/>
+  <use xlink:href="#cloud" transform="translate(744 174)" opacity=".19"/>
+  <use xlink:href="#cloud" transform="translate(68 256) scale(1.65)" opacity=".24"/>
+  <use xlink:href="#cloud" transform="translate(362 320) scale(1.15)" opacity=".15"/>
+  <use xlink:href="#cloud" transform="translate(662 368) scale(1.6)" opacity=".26"/>
+  <use xlink:href="#cloud" transform="translate(146 401)" opacity=".19"/>
+</svg>

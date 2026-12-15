@@ -1,1 +1,14 @@
-<div class="shelf">{% for app in site.data.studio_apps limit:include.limit %}<a class="app" href="{{ app.url }}"><div class="cover {{ app.color }}"><img src="{{ app.icon }}" alt=""></div><small>{{ app.category }}</small><h3>{{ app.name }} <span>↗</span></h3><p>{{ app.description }}</p></a>{% endfor %}</div>
+{% assign all_app_names = site.data.studio_apps | map: "name" %}
+{% assign shelf_names = include.names | default: all_app_names %}
+<div class="shelf">
+  {% for name in shelf_names %}
+    {% assign app = site.data.studio_apps | where: "name", name | first %}
+    {% unless app %}{% continue %}{% endunless %}
+    <a class="app" href="{{ app.url }}">
+      <div class="cover {{ app.color }}"><img src="{{ app.icon }}" alt=""></div>
+      <small>{{ app.category }}</small>
+      <h3>{{ app.name }} <span>↗</span></h3>
+      <p>{{ app.description }}</p>
+    </a>
+  {% endfor %}
+</div>

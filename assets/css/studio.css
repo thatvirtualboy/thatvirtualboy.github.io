@@ -128,7 +128,27 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 }
 
 .s2 .scene {
-  background: linear-gradient(105deg, #152d50, #305385 50%, #94bde2);
+  background: linear-gradient(var(--scene-angle, 105deg), #152d50, #305385 50%, #94bde2);
+  --scene-art: url("/assets/studio/skydex-sky.svg");
+}
+
+.s3 .scene {
+  background: linear-gradient(var(--scene-angle, 105deg), #362924, #655042 50%, #efce85);
+  --scene-art: url("/assets/studio/golden-cards.svg");
+}
+
+/* Keep the artwork behind the devices, fading out where the copy starts. */
+.s2 .scene, .s3 .scene {
+  isolation: isolate;
+}
+
+.s2 .scene::after, .s3 .scene::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 35%;
+  background: var(--scene-art) right top / cover no-repeat;
+  mask-image: linear-gradient(to right, transparent, black 45%);
 }
 
 .skydex-devices {
@@ -153,10 +173,6 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   width: 69%;
   margin-left: -2%;
   transform: translateY(8%) rotate(2deg);
-}
-
-.s3 .scene {
-  background: linear-gradient(105deg, #362924, #655042 50%, #efce85);
 }
 
 .hero-copy {
@@ -451,7 +467,7 @@ footer > a:last-child {
     padding: 24px;
   }
   .hero h2 {
-    font-size: 56px;
+    font-size: min(14.5vw, 56px);
     margin: 10px 0;
   }
   .hero-copy p {
@@ -463,7 +479,12 @@ footer > a:last-child {
     padding: 10px 15px;
   }
   .scene {
+    --scene-angle: 165deg;
     background: linear-gradient(180deg, #201b45 2%, #302357 35%, rgb(69 75 154 / 34%) 78%), url("/assets/studio/route-landscape.webp") center bottom/100% auto no-repeat;
+  }
+  .s2 .scene::after, .s3 .scene::after {
+    inset: 36% 0 0;
+    mask-image: linear-gradient(to bottom, transparent, black 35%);
   }
   .skydex-devices {
     inset: 48% 4% 3%;

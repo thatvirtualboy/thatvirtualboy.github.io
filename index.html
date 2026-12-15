@@ -2,6 +2,7 @@
 layout: studio
 title: Indie apps, videos, and articles
 description: Discover indie apps, videos, and writing about technology from That Virtual Boy.
+shelf_apps: [Artbox, Pixel Paws, Hello There, Didly]
 ---
 {% if paginator.page > 1 %}
 {% include studio-archive.html posts=paginator.posts %}
@@ -46,7 +47,7 @@ description: Discover indie apps, videos, and writing about technology from That
 </div>
 </section>
 <section id="apps"><div class="section-head"><div><h2>My apps<span>.</span></h2></div><a href="/apps/">All apps <span>→</span></a></div>
-{% include studio-shelf.html limit=4 %}</section>
+{% include studio-shelf.html names=page.shelf_apps %}</section>
 <section aria-labelledby="studio-notes">
   <div class="section-head"><h2 id="studio-notes">More to explore<span>.</span></h2></div>
   <div class="notes-grid">
