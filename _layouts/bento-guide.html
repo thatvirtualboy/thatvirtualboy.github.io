@@ -18,15 +18,19 @@ layout: bentocraft
       <a class="button{% if page.project %} outline{% endif %}" download href="{{ media }}/files/{{ page.kit }}.zip"><svg aria-hidden="true"><use href="#download"/></svg>Graphics <small>ZIP · {{ page.zip }}</small></a>
     </div>
   </header>
-  {% if page.project %}<p class="save-note"><strong>Before importing,</strong> use the green document menu in Canvas to <strong>Save as JSON</strong>. Loading a project replaces your current board.</p>{% endif %}
+  {% if page.project %}<p class="save-note"><strong>Before importing or resetting,</strong> save your current Canvas to Files. Open the green document menu and choose <strong>Save as JSON</strong>.</p>{% endif %}
   <details class="setup">
     <summary>{% if page.project %}How to open the JSON or use the graphics{% else %}Prepare your screenshots{% endif %}</summary>
     {% if page.project %}
-    <p><strong>To edit the finished design,</strong> download the JSON to Files. In Bento|Craft 2026.12 or later, open Canvas. From the green document menu, choose <strong>Load from JSON</strong>, preview {{ page.kit }}.json, then choose <strong>Replace Canvas</strong>. The file includes the artwork and, in versions with Backdrop, the {{ page.backdrop }} background. Long-press text and choose <strong>Edit Text</strong>. You can restore your previous board from the document menu until the next import.</p>
-    <p><strong>To follow the steps,</strong> unzip the graphics in Files. Save your current Canvas, start with a clear board, and turn on the grid. Drag the numbered PNGs onto Canvas or save them to Photos and choose <strong>Add Image</strong>. Drag a handle to resize. The graphics include their own patterns and frames. Choose <strong>Add Text</strong>, enter your copy, and tap <strong>Save</strong>. Select the text to change its font, size, and colors. For solid lettering, set both color circles to the same color.</p>
+    <p><strong>To edit the finished design,</strong> download the JSON to Files. Open Canvas in Bento|Craft 2026.12 or later. In the green document menu, choose <strong>Load from JSON</strong>, select <strong>{{ page.kit }}.json</strong>, check the preview and tap <strong>Replace Canvas</strong>. To bring back the board you replaced, choose <strong>Restore Previous Canvas</strong> in the same menu before the next import.</p>
+    <p>The JSON includes the artwork, {{ page.backdrop }} backdrop and heavier Avenir Next lettering. Long-press the text and choose <strong>Edit Text</strong> to keep that weight. The steps below use the closest toolbar option, <strong>Avenir Next</strong> with <strong>Bold</strong>.</p>
+    <p><strong>To build it yourself,</strong> unzip the graphics in Files and open Canvas. If you need to clear a saved board, tap the red trash button and confirm <strong>Reset</strong>. A new or reset Canvas has one starter box. Long-press its blue handle and choose <strong>Delete Box</strong>. Turn on the grid and leave a margin around the design.</p>
+    <p>Drag each numbered PNG onto Canvas, or save it to Photos and choose <strong>Add Image</strong>. Drag the orange handle to resize the image. Tap an empty spot to show or hide the handles.</p>
+    <p>Choose <strong>Add Text</strong>, type and tap <strong>Save</strong>. With the text selected, choose a font family and set both color circles to the same color. Drag the green handle to resize the text box. Pinch the text to change the letter size.</p>
     {% else %}
-    <p>Unzip the graphics in Files. In Settings, turn on <strong>Enable Device Frames</strong>. Under <strong>Device Frame Choices</strong>, pick iPhone 17 Pro for 1206 × 2622 pixels. Keep the PNGs at their original size. Drag them into the device slots, or save them to Photos and tap the slots to choose them.</p>
-    <p>Select <strong>{{ page.board }}</strong> in the board menu on iPad or the sidebar on Apple Vision Pro. JSON import is for Canvas projects. This template saves changes as you go. If you already have a design here, keep a copy of your images and text before editing.</p>
+    <p>Choose <strong>{{ page.board }}</strong> from the board menu on iPad or the sidebar on Apple Vision Pro. The template saves changes as you go. Keep a copy of any images and text you want to reuse. Only Canvas supports JSON files.</p>
+    <p>Unzip the graphics in Files. Before adding screenshots, open <strong>Settings</strong> and turn on <strong>Enable Device Frames</strong>. In <strong>Device Frame Choices</strong>, select <strong>iPhone 17 Pro</strong> for <strong>1206 × 2622</strong> pixels.</p>
+    <p>Drag the original PNGs into the slots named below, or save them to Photos and tap a slot to pick an image. The illustrations leave unfinished slots blank. Replace the sample images and text in the app as you go.</p>
     {% endif %}
   </details>
   <section class="lesson" aria-label="Step-by-step tutorial">
@@ -55,18 +59,23 @@ layout: bentocraft
   </section>
   <section class="finish">
     <h2>Preview and <em>export.</em></h2>
-    <div>{{ page.finish | markdownify }}
+    <div>
+    <p>{% if page.project %}Open <strong>Settings → Export Settings</strong>{% else %}Tap <strong>Export design</strong> (the square with an up arrow) to open <strong>Export Preview</strong>. Expand <strong>Export Settings</strong>{% endif %} and choose <strong>{{ page.format }}</strong>, <strong>{{ page.resolution }}</strong> and <strong>Some (40 pt)</strong> padding.{% if page.format == 'PNG' %} Leave <strong>Transparent Background</strong> off to keep the board color and backdrop.{% endif %}</p>
+    <p>For the outer background, open <strong>Backdrop</strong>, choose <strong>{{ page.backdrop }}</strong> and tap the {{ page.swatch }} swatch ({{ page.tint }}). Select <strong>4:3</strong> and tap <strong>Done</strong>.</p>
+    {% if page.project %}<p>Return to Canvas and tap <strong>Export design</strong> (the square with an up arrow) to open <strong>Export Preview</strong>.</p>{% endif %}
+    {{ page.finish | markdownify }}
+    <p>When the preview looks right, tap <strong>Share</strong> to save or send the file. Previews are free. Canvas and all templates share two free exports. Once you’ve used both, you’ll see <strong>Go Pro</strong> unless you already have Pro.</p>
+    {% if page.project %}<p>To keep an editable copy with the backdrop, return to Canvas and choose <strong>Save as JSON</strong> from the green document menu. Saving JSON is always free.</p>{% endif %}
     {% if page.slug == 'trails' %}
     <details>
       <summary>Recreate the Apple Vision Pro example</summary>
-      <p>Switch to <strong>Mega Craft</strong> on either platform. Use a deep green background, cream text, and a lime “Switchback” title. Place PhoneLake on the left and at the bottom of the center column. Place PhoneTrail at the top of the center and on the right.</p>
+      <p>This variation uses <strong>Mega Craft</strong> on either platform. Keep a copy of any text and images you want to reuse from that template before editing it.</p>
+      <p>Use a deep green background, cream text and a lime “Switchback” title. Place PhoneLake on the left and at the bottom of the center column. Place PhoneTrail at the top of the center and on the right.</p>
       <p>Write “Find a trail” on the left, “Offline maps” in the middle, and “Track your hike” with “Distance, elevation and time” on the right.</p>
       <img src="{{ media }}/guides/trail-kit.webp" alt="The four-screen Switchback variation from the Apple Vision Pro gallery" loading="lazy" width="1150" height="744">
     </details>
     {% endif %}
-    <p>{% if page.project %}Use <strong>Save as JSON</strong> for an editable copy. {% endif %}Tap <strong>Share</strong> to open Export Preview. If the options are collapsed, open <strong>Export Settings</strong>. Choose {{ page.export }}.</p>
-    <p>For the outer background shown here, open <strong>Backdrop</strong> in Export Settings or tap the picture frame beside the board color. Choose <strong>{{ page.backdrop }}</strong>, set the color to <strong>{{ page.tint }}</strong>, and select <strong>4:3</strong>. For PNG, leave <strong>Transparent Background</strong> off. If your version doesn’t have Backdrop, the export ends at the board edge.</p>
-    <p>Check the preview, then tap <strong>Share</strong> to save or send the file. You get two free exports. Previews are always free.</p></div>
+    </div>
   </section>
   <div class="more"><a class="text-link" href="/bentocraft#tutorials">All tutorials</a><a class="button" href="{{ next_guide.url }}">Next tutorial · {{ next_guide.project_name }} <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
 </article>
