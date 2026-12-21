@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#daf962">
+  {% seo %}
+  <link rel="icon" type="image/webp" href="/assets/studio/bento-icon.webp?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/studio/apps/bentocraft/apple-touch-icon.png">
+  <link rel="preload" as="font" href="/assets/studio/apps/bentocraft/fonts/inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/bentocraft.css">
+  <script defer src="/assets/js/bentocraft.js"></script>
+</head>
+{% assign home = '/bentocraft' %}
+{% if page.url == home %}{% assign anchor = '' %}{% else %}{% assign anchor = home %}{% endif %}
+<body class="{% if page.url == home %}landing{% else %}tutorial{% endif %}">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="sparkle" viewBox="0 0 64 64"><path fill="currentColor" d="M32 0C34 24 40 30 64 32 40 34 34 40 32 64 30 40 24 34 0 32 24 30 30 24 32 0Z"/></symbol>
+    <symbol id="burst" viewBox="0 0 100 100"><g stroke="currentColor" stroke-width="10" stroke-linecap="round">{% for i in (1..7) %}<path d="M50 6v88" transform="rotate({{ i | times: 25.714 }} 50 50)"/>{% endfor %}</g></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.1 1c.07 1.27-.48 2.53-1.31 3.5-.82.96-2.15 1.68-3.49 1.58-.15-1.29.49-2.64 1.24-3.48C14.4 1.63 15.87 1.01 17.1 1ZM20.7 8.54c-.17.13-2.65 1.57-2.62 4.54.04 3.57 3.11 4.74 3.15 4.76-.04.1-.53 1.77-1.68 3.48-.99 1.45-2 2.62-3.53 2.64-1.48.03-1.98-.89-3.67-.89-1.7 0-2.26.87-3.65.92-1.48.05-2.65-1.42-3.66-2.85C3 18.2 1.45 12.87 3.53 9.27c1.02-1.79 2.87-2.92 4.89-2.95 1.47-.04 2.84.98 3.74.98.9 0 2.56-1.22 4.32-1.05 1.04.04 2.92.43 4.22 2.29Z"/></symbol>
+  </svg>
+  {% capture brand %}<a class="brand" href="{{ home }}"><img src="/assets/studio/bento-icon.webp" width="44" height="44" alt="">Bento<span>|</span>Craft</a>{% endcapture %}
+  <header class="mast"><nav class="bound" aria-label="BentoCraft">
+    {{ brand }}
+    {% capture nav %}<a class="nav-link" href="{{ anchor }}#features">Features</a>
+    <a class="nav-link" href="{{ anchor }}#tutorials">Tutorials</a>
+    <a class="nav-link" href="{{ anchor }}#support">Support</a>{% endcapture %}
+    {{ nav }}
+    <a class="button small" href="{{ site.data.bentocraft.store }}"><svg aria-hidden="true"><use href="#apple"/></svg>App Store</a>
+    <details class="mobile-nav">
+      <summary aria-label="Navigation menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg></summary>
+      <div>{{ nav }}</div>
+    </details>
+  </nav></header>
+  <main id="main">{{ content }}</main>
+  <footer><div class="bound">
+    {{ brand }}
+    <a href="{{ anchor }}#privacy">Privacy</a>
+    <a href="mailto:support@raktech.app">Email support</a>
+    <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a>
+    <a class="credit" href="/">That Virtual Boy ↗</a>
+  </div></footer>
+</body>
+</html>

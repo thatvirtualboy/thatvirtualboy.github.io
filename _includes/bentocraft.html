@@ -1,0 +1,93 @@
+{% assign media = '/assets/studio/apps/bentocraft' %}
+{% assign guides = site.pages | where: 'layout', 'bento-guide' | sort: 'order' %}
+<section class="hero" aria-labelledby="pitch">
+  <div class="bound">
+    <div class="pitch">
+      <h1 id="pitch">Make your<br>app <em>pop.<svg viewBox="0 0 250 36" aria-hidden="true"><path d="M5 26Q96 -1 243 11Q161 10 87 29" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
+      <p>Turn screenshots, photos, and text into bold bento graphics on iPad and Apple Vision Pro.</p>
+      <div class="hero-actions">
+        <a class="button" href="{{ site.data.bentocraft.store }}"><svg aria-hidden="true"><use href="#apple"/></svg>Get Bento|Craft</a>
+        <a class="tour-link" href="#features">See features <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <figure class="showcase">
+      <div class="tablet"><img src="{{ media }}/editor.webp" width="1640" height="1230" fetchpriority="high" alt="The Switchback hiking app bento on iPad, with a trail map, a watch, and a mountain illustration"></div>
+      <svg class="burst" viewBox="0 0 100 100" aria-hidden="true"><use href="#burst"/></svg>
+      <svg class="twinkle" viewBox="0 0 64 64" aria-hidden="true"><use href="#sparkle"/></svg>
+      <svg class="glint" viewBox="0 0 64 64" aria-hidden="true"><use href="#sparkle"/></svg>
+    </figure>
+  </div>
+</section>
+
+<section id="features" class="features" aria-labelledby="feature-title">
+  <div class="bound">
+    <div class="section-title">
+      <h2 id="feature-title">Inside <em>Bento|Craft</em></h2>
+      <div class="switch" role="group" aria-label="Screenshot platform" data-platforms hidden>
+        <button aria-pressed="true" data-platform="iPad">iPad</button>
+        <button aria-pressed="false" data-platform="VisionPro">Apple Vision Pro</button>
+      </div>
+    </div>
+    <div class="tour">
+      <div class="slides">
+        {% for slide in site.data.bentocraft.slides %}
+        <details name="feature" data-slide="{{ slide.screen }}"{% if forloop.first %} open{% endif %}>
+          <summary>{{ slide.title }}</summary>
+          <p>{{ slide.caption }}</p>
+          <noscript><a href="{{ media }}/screens/iPad-0{{ slide.screen }}.webp">iPad screenshot</a> · <a href="{{ media }}/screens/VisionPro-0{{ slide.screen }}.webp">Vision Pro screenshot</a></noscript>
+        </details>
+        {% endfor %}
+      </div>
+      <div class="screen">
+        {% for slide in site.data.bentocraft.slides %}
+        <a {% unless forloop.first %}hidden {% endunless %}data-screen="{{ slide.screen }}" data-ipad="{{ media }}/screens/iPad-0{{ slide.screen }}.webp" data-vision="{{ media }}/screens/VisionPro-0{{ slide.screen }}.webp" href="{{ media }}/screens/iPad-0{{ slide.screen }}.webp"><img src="{{ media }}/screens/iPad-0{{ slide.screen }}.webp" loading="lazy" width="1750" height="1313" alt="{{ slide.alt | escape }} on iPad"><span class="sr"> Open full image</span></a>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="get-app">
+      <p>Start with two free exports in PNG, JPEG, or PDF. Go Pro for unlimited exports.</p>
+      <a class="button" href="{{ site.data.bentocraft.store }}"><svg aria-hidden="true"><use href="#apple"/></svg>View on the App Store</a>
+    </div>
+  </div>
+</section>
+
+<section class="bound project-list" id="tutorials" aria-labelledby="lessons">
+  <div class="section-title">
+    <h2 id="lessons">Bento <em>tutorials</em></h2>
+    <div class="switch" role="group" aria-label="Filter tutorials" data-filters hidden>
+      <button aria-pressed="true" data-category="all">All</button>
+      <button aria-pressed="false" data-category="canvas">Canvas</button>
+      <button aria-pressed="false" data-category="template">Templates</button>
+    </div>
+  </div>
+  <p class="lede">Pick a design to make in Bento|Craft. Follow the steps with the included graphics or open an editable Canvas project.</p>
+  <div class="projects">
+    {% for guide in guides %}
+    <a href="{{ guide.url }}" class="project" data-kind="{% if guide.project %}canvas{% else %}template{% endif %}">
+      <div class="poster {{ guide.slug }}">
+        <img src="{{ guide.image }}" width="{{ guide.width }}" height="{{ guide.height }}" loading="lazy" alt="{{ guide.alt | escape }}">
+      </div>
+      <div class="project-caption">
+        <div><h3>{{ guide.project_name }}</h3><p>{{ guide.summary }}</p></div>
+        <svg class="diagonal" aria-hidden="true"><use href="#arrow"/></svg>
+      </div>
+      <div class="meta">{{ guide.board }} <span>·</span> {{ guide.steps.size }} steps{% if guide.project %} <span>·</span> Editable JSON{% endif %}</div>
+    </a>
+    {% endfor %}
+  </div>
+  <span class="sr" role="status" id="matches"></span>
+</section>
+
+<section id="support" class="bound questions" aria-labelledby="help-title">
+  <div>
+    <h2 id="help-title">App <em>support</em></h2>
+    <a class="text-link" href="mailto:support@raktech.app">Email support ↗</a>
+  </div>
+  <div>
+    <details><summary>What can I do for free?</summary><p>Design and preview as often as you like. You get <strong>two free exports</strong> across Canvas and templates, including 5× resolution and transparent PNGs. Only completed shares or saves count. Cancelled shares and editable JSON files are always free. Pro unlocks unlimited exports.</p></details>
+    <details><summary>How do I open a tutorial project?</summary><p>Save the JSON file to Files and open Canvas in Bento|Craft 2026.12 or later. In the green document menu, choose <strong>Save as JSON</strong> to keep a copy of your current work. Then choose <strong>Load from JSON</strong>, select the download, check the preview, and tap <strong>Replace Canvas</strong>.</p><p>Choose <strong>Restore Previous Canvas</strong> in the same menu to get back the board you just replaced. Each import replaces this backup.</p></details>
+    <details><summary>Why didn’t my screenshot get a frame?</summary><p>Turn on <strong>Enable Device Frames</strong> in Settings before adding the original screenshot. Cropping or resizing can prevent a match. For screens with the same dimensions, select a model in <strong>Device Frame Choices</strong> and add the image again.</p></details>
+    <details><summary>Which export settings should I use?</summary><p>Try Standard (3×) for everyday sharing. High (5×) gives you more pixels for large displays or cropping. For a transparent background, choose PNG and turn on <strong>Transparent Background</strong>. Check the dimensions in Export Preview.</p></details>
+    <details id="privacy"><summary>Privacy</summary><p>Bento|Craft does not collect personally identifiable information. For questions about the app, contact <a href="mailto:support@raktech.app">support@raktech.app</a>.</p></details>
+  </div>
+</section>

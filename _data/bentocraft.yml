@@ -1,0 +1,26 @@
+store: https://apps.apple.com/us/app/bento-craft-creative-workspace/id6468541457
+slides:
+  - screen: 5
+    title: Six built-in templates.
+    caption: Drop your screenshots into a ready-made layout. Change the headlines and colors while the tiles stay aligned.
+    alt: Four phone screens in the Stereo Club music promotion
+  - screen: 3
+    title: Automatic device frames.
+    caption: Drop in an original screenshot. Bento|Craft matches its pixel dimensions to a device, and you can choose between models that share a size.
+    alt: Framed trail and map screenshots in a Switchback template
+  - screen: 4
+    title: Build custom layouts.
+    caption: Start with a blank Canvas. Drag, resize, and layer images, symbols, and text. Snap them to the grid for an even gap between tiles.
+    alt: A custom Side B record fair poster on Canvas
+  - screen: 2
+    title: Style every detail.
+    caption: Pair a bold headline with a softer italic. Add a line break, write a second paragraph, or use inline Markdown to emphasize a few words on Canvas.
+    alt: Scoops ice cream promotion with red and pink tiles and oversized italic lettering
+  - screen: 1
+    title: Showcase a new feature.
+    caption: Bring a phone screen, a watch, and a key stat together in one graphic for your next release.
+    alt: Switchback hiking app launch graphic with a mountain, phone, and watch
+  - screen: 6
+    title: Export at 5×.
+    caption: Preview padding and size before sharing. Choose PNG for transparency, JPEG for a smaller file, or PDF for a single page.
+    alt: Switchback in Export Preview with transparent PNG and High resolution selected

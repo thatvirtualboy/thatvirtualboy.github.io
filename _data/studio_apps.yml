@@ -4,6 +4,6 @@
 - {name: Pixel Paws, category: Virtual pet, description: Raise a little pixel companion on your Apple Watch., url: /pixelpaws, icon: /assets/studio/pixelpaws-icon.webp, color: pink}
 - {name: Hello There, category: Keepsakes, description: Save the greeting cards you want to keep forever., url: /hellothere, icon: /assets/studio/hellothere-icon.webp, color: honey}
 - {name: Didly, category: Productivity, description: Keep a done list of everything you’ve accomplished., url: /didly, icon: /assets/studio/didly-icon.webp, color: violet}
-- {name: Bento|Craft, category: Design, description: Make bento graphics for your next launch., url: /bentocraft, icon: /assets/studio/bento-icon.webp, color: blue}
+- {name: Bento|Craft, category: Design, description: Make your app pop with bento graphics on iPad and Apple Vision Pro., url: /bentocraft, icon: /assets/studio/bento-icon.webp, color: blue}
 - {name: Echodots, category: Puzzle, description: See how much of a pattern you can remember., url: /echodots, icon: /assets/studio/echodots-icon.webp, color: pink}
 - {name: Artbox, category: Creativity, description: Catalog and share your family’s arts and crafts., url: 'https://artbox.app', icon: /assets/studio/artbox-icon.webp, color: honey}

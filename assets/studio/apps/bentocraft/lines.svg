@@ -1,0 +1,10 @@
+---
+layout: null
+---
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 780" preserveAspectRatio="none">
+  <g fill="none" stroke="#629936" stroke-opacity=".31" stroke-width="1.15">
+    {% for i in (0..56) %}
+    <path transform="translate({{ i | times: 16 }} 0)" d="M-50 860C-2 583 392 591 300 375S47 87 312 -104"/>
+    {% endfor %}
+  </g>
+</svg>

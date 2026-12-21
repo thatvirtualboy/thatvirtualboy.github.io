@@ -52,7 +52,7 @@ image: /assets/studio/personal-banner.webp
 
 ---
 
-#### ![logo](/assets/images/bento/appicon.png){:height="80px" width="80px" .align-left}&nbsp;&nbsp;&nbsp;&nbsp;Bento|Craft
+#### ![Bento Craft icon](/assets/studio/bento-icon.webp){:height="80px" width="80px" .align-left}&nbsp;&nbsp;&nbsp;&nbsp;Bento|Craft
 > Build beautiful bento graphics in seconds  
 > [Learn more](/bentocraft)
 
