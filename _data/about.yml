@@ -16,6 +16,9 @@ features:
     title: A daily memory puzzle with Echodots
     url: https://www.imore.com/apps/if-youre-looking-for-a-simple-and-addictive-new-daily-puzzle-game-this-iphone-app-is-for-you
 press:
+  - subject: Skydex
+    links:
+      - {label: '9to5Mac — 10 Apps That Make the iPhone Duo Worth Owning (video)', url: 'https://www.youtube.com/watch?v=x30M5zv8GEA&t=518s'}
   - subject: Pixel Paws
     links:
       - {label: 9to5Mac Indie App Spotlight, url: 'https://9to5mac.com/2025/04/26/indie-app-spotlight-pixel-paws/'}
