@@ -97,5 +97,19 @@
 }
 .watch-panel > img { width: auto; height: clamp(215px, 24vw, 300px); }
 .community-panel > img { width: auto; height: clamp(240px, 28vw, 350px); }
-.product-pixelpaws video { height: auto; max-width: 320px; margin: auto; }
-.product-pixelpaws .product-panel figcaption { text-align: center; }
+.product-pixelpaws .watch-screens {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 940px;
+  margin: 32px auto 0;
+  text-align: center;
+  text-wrap: balance;
+}
+.product-pixelpaws .watch-screens img {
+  width: min(100%, 222px);
+  height: auto;
+  border: clamp(4px, .65vw, 8px) solid #101013;
+  border-radius: 24% / 20%;
+}
+@media (max-width: 740px) {
+  .product-pixelpaws .watch-screens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

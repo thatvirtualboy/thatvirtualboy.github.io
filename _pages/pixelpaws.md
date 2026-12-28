@@ -3,15 +3,19 @@ layout: hosted-app
 product: pixelpaws
 title: Pixel Paws
 headline: A little friend on your wrist.
-description: Feed, walk, and play with a pocket-sized pet on Apple Watch. Your first pal is Mocha, a cat with a soft spot for sunbeams.
+description: Meet Mocha, your first pocket pal on Apple Watch. Tap for a pixel heart, share a cookie, or play a quick game together.
 permalink: /pixelpaws
 stylesheet: /assets/css/hosted-apps.css
 icon: /assets/studio/pixelpaws-icon.webp
-art: /assets/studio/apps/pixelpaws/hero.webp
-art_width: 1000
-art_height: 489
-art_alt: Three Apple Watches showing Clover the bunny, Sheldon the turtle, and Mocha the cat
-image: /assets/images/pixelpaws/pixelpaws-promo2.png
+art: /assets/studio/apps/pixelpaws/watches.webp
+art_width: 1350
+art_height: 754
+art_alt: Three Apple Watches showing Bubbles the axolotl, Clover the bunny, and Otis the capybara
+image:
+  path: /assets/studio/apps/pixelpaws/share.png
+  width: 1200
+  height: 630
+  alt: Pixel Paws on Apple Watch with Bubbles, Clover, and Otis
 actions:
   - {label: View on the App Store, url: 'https://apps.apple.com/us/app/pixel-paws-virtual-pet-toy/id6743422824'}
   - {label: Meet the pals, url: '#pals'}
@@ -21,13 +25,38 @@ actions:
   <p>Start with Mocha. The coins you earn together can unlock more companions, backgrounds, and weather scenes.</p>
   <div class="product-gallery sprites">
     <figure><img src="/assets/images/pixelpaws/mocha.png" loading="lazy" alt="Mocha the pixel cat"><figcaption><strong>Mocha</strong>Always chasing sunbeams.</figcaption></figure>
-    <figure><img src="/assets/images/pixelpaws/sheldon.png" loading="lazy" alt="Sheldon the pixel turtle"><figcaption><strong>Sheldon</strong>Happy to take it slow.</figcaption></figure>
+    <figure><img src="/assets/images/pixelpaws/shelby.png" loading="lazy" alt="Shelby the pixel turtle"><figcaption><strong>Shelby</strong>Happy to take it slow.</figcaption></figure>
     <figure><img src="/assets/images/pixelpaws/clover.png" loading="lazy" alt="Clover the pixel bunny"><figcaption><strong>Clover</strong>Always up for a hop.</figcaption></figure>
   </div>
 </section>
-<section class="product-panel">
-  <div><h2>Breakfast, a walk, then a little playtime.</h2><p>Check in when a care timer finishes and earn coins together. Haptics and optional reminders can give you a nudge when your pal is ready for company.</p></div>
-  <figure><video controls playsinline preload="none" width="480" height="480" poster="/assets/studio/apps/pixelpaws/care.webp" aria-label="Pixel Paws care and coin rewards on Apple Watch"><source src="/assets/studio/apps/pixelpaws/care.mp4" type="video/mp4"></video><figcaption>Check on Mocha, collect a daily reward, and browse new backgrounds.</figcaption></figure>
+<section class="product-section" aria-labelledby="play-title">
+  <h2 id="play-title">A day with your pals</h2>
+  <div class="product-gallery watch-screens">
+    <figure>
+      <img src="/assets/studio/apps/pixelpaws/clover.webp" width="422" height="514" loading="lazy" alt="Clover the bunny with Magic, Pet, and Run buttons">
+      <figcaption>Take Clover for a run.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/studio/apps/pixelpaws/mocha.webp" width="422" height="514" loading="lazy" alt="Pixel hearts float above Mocha enjoying a cookie in a moonlit bedroom">
+      <figcaption>Share a cookie with Mocha.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/studio/apps/pixelpaws/collection.webp" width="422" height="514" loading="lazy" alt="Pet Store showing Mocha, Rusty, and the number of pets owned">
+      <figcaption>Tap Owned to switch pals.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/studio/apps/pixelpaws/bubbles.webp" width="422" height="514" loading="lazy" alt="Bubbles the pink axolotl on the seabed">
+      <figcaption>Go for a swim with Bubbles.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/studio/apps/pixelpaws/otis.webp" width="422" height="514" loading="lazy" alt="Otis the capybara in a snowy mountain scene">
+      <figcaption>Pick a snowy backdrop for Otis.</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/studio/apps/pixelpaws/extras.webp" width="422" height="514" loading="lazy" alt="Daily Reward in Extras offers three coins and treats">
+      <figcaption>Claim your daily coins and treats.</figcaption>
+    </figure>
+  </div>
 </section>
 <section class="product-section product-support">
   <div><h2>Made for family wrists</h2><p>I made Pixel Paws because my kids wanted pets to care for on their Apple Watches. The game plays offline, coins are earned through play, and your pal is happy to see you however long you’ve been away.</p></div>
@@ -58,6 +87,18 @@ actions:
     <details>
       <summary>How do I earn coins?</summary>
       <p>You earn coins by playing the game, caring for your pets, and interacting daily. There's even a daily reward!</p>
+    </details>
+    <details>
+      <summary>How do treats work?</summary>
+      <p>Tap the gift or open Extras to claim your daily reward. Tap the cookie to refill your pal’s happiness. Each pet gets one treat a day, and treats reset at midnight.</p>
+    </details>
+    <details>
+      <summary>Where are my pets?</summary>
+      <p>Swipe left on the buttons and tap the paw. Tap Owned to see your collection, then tap a pet to switch. Tap All to see the full store.</p>
+    </details>
+    <details>
+      <summary>What does the watch face show?</summary>
+      <p>Add the Pixel Paws complication to see your active pet. A checkmark means an activity is ready, a clock means you’re waiting, and a house means it’s time to call your pet home. Tap to open the game.</p>
     </details>
     <details>
       <summary>What's this about a coin boost?</summary>
