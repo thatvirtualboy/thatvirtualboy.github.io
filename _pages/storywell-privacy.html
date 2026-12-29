@@ -1,0 +1,27 @@
+---
+layout: studio
+title: Storywell app privacy
+permalink: /storywell/privacy/
+description: Where Storywell keeps your books and listening history, and what happens when you connect another service.
+stylesheet: /assets/css/storywell.css
+---
+<article class="sw sw-guide">
+  <a href="/storywell/">← Storywell</a>
+  <h1>Storywell privacy</h1>
+  <p>This policy covers the Storywell app for iPhone and iPad. Storywell works with local files and services you choose. The developer doesn’t operate a central library or request inbox. The app has no advertising or third-party analytics SDK.</p>
+  <h2>On your device</h2>
+  <p>The app stores imported audio, covers, profiles, downloads, preferences, bookmarks and listening progress on your device. Personalization is local to a library and listener. When you use Pro widgets in a personal library, Storywell shares a protected summary with its widget extension. It includes progress, daily minutes, your goal, opaque book links and, only if enabled, short titles. Widgets may show previously rendered data until the system refreshes them.</p>
+  <h2>Apple services</h2>
+  <p>For eligible Files libraries, iCloud Drive sync starts automatically when available. It stores recording fingerprints, listening positions, bookmark notes and playback preferences in your iCloud account. Storywell doesn’t upload your audio to its sync folder. Disable iCloud Sync to stop further updates. Turning it off leaves previously stored data in iCloud.</p>
+  <p>Shared Requests uses private iCloud shares. Apple processes invitation addresses and participant identities. The people you share with can see the book information, request status and decisions for your connection. Storywell stores identifiers and the connection directory in iCloud. Stop sharing in Shared Requests to revoke or leave the connection. Participants may retain previously received information. Pausing on this device does not revoke an invitation.</p>
+  <p>Apple manages purchases and eligible shared entitlements. If you enable notifications, iOS can display local updates. CloudKit can notify the app when shared data changes. You can adjust alerts in Storywell or in iOS Settings.</p>
+  <h2>Connected libraries and discovery</h2>
+  <p>When you connect Audiobookshelf, your server receives login, library and playback requests. Listening sync can send progress and bookmarks. Sign-in tokens are stored in the device Keychain. Your server operator controls accounts, permissions, logs and retention. Use HTTPS where possible. Local HTTP sends traffic without encryption.</p>
+  <p>On supported accounts, catalog search can send search terms through your server to its catalog provider. Loading covers may contact Amazon. Optional reader reviews send a title and author to Open Library. Use Book discovery in Settings to change these options. Network providers receive ordinary connection details such as your IP address.</p>
+  <h2>Optional forwarding</h2>
+  <p>When a reviewer configures a webhook, sending a decision shares the event, request ID, book details and any selected edition with that endpoint. The receiver gets its own authorization token, not your library password. A remembered webhook is stored in the Keychain for that server and administrator. Forget it in Settings to remove the saved configuration. Disconnecting cannot recall earlier deliveries.</p>
+  <h2>Your choices</h2>
+  <p>Remove imported copies and downloads in the app. Manage cloud data through your Apple Account and contact your library or webhook operator about information stored there. Removing the app does not delete information stored by other services. Share recap cards only with people you choose.</p>
+  <p>For assistance, <a href="mailto:support@raktech.app?subject=Storywell%20privacy">contact support</a>. We use the contact information and details you send to respond. Please leave out passwords, private links and listening history.</p>
+  <p><a href="/storywell/help/">Storywell help →</a></p>
+</article>
