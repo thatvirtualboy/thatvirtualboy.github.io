@@ -1,0 +1,428 @@
+{
+  "name": "Storywell • Book requests",
+  "active": false,
+  "nodes": [
+    {
+      "name": "Receive from Storywell",
+      "id": "9a0aabb1-e5fa-5e1e-a56e-7d1857869f28",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "storywell-requests",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "7a7162e3-1dcd-5c5e-8817-a744b8a34dd0"
+    },
+    {
+      "name": "Valid book request?",
+      "id": "fcab386f-5f94-561e-a4eb-6bf89ee3726f",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "bd3f8aa5-6d5b-5cce-a638-0f19c15c75ca",
+              "leftValue": "={{ (() => {\n  const { body, headers } = $json;\n  const book = body?.book;\n  return headers['content-type']?.split(';')[0].trim() === 'application/json'\n    && body?.version === 1\n    && typeof body.id === 'string'\n    && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.id)\n    && headers['idempotency-key'] === body.id\n    && ['request.approved', 'request.declined'].includes(body.event)\n    && typeof book?.title === 'string' && book.title.trim().length > 0\n    && typeof book.author === 'string'\n    && (book.asin === undefined || (typeof book.asin === 'string' && /^[A-Z0-9]{10}$/.test(book.asin)))\n    && (book.narrator === undefined || typeof book.narrator === 'string')\n    && Object.keys(body).every(k => ['version','event','id','book'].includes(k))\n    && Object.keys(book).every(k => ['title','author','asin','narrator'].includes(k))\n    && encodeURIComponent(JSON.stringify(body)).replace(/%[0-9A-F]{2}/g, 'x').length <= 8192;\n})() }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "name": "Invalid request",
+      "id": "49eaf8da-4064-5b8a-ae7f-75c85a48b86b",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        464,
+        176
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": 400
+        }
+      }
+    },
+    {
+      "name": "Open request list",
+      "id": "4e4f3acf-4eef-5d18-86be-54b5ee0a2b1d",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        -80
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Storywell Requests",
+        "columns": {
+          "column": [
+            {
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "name": "author",
+              "type": "string"
+            },
+            {
+              "name": "decision",
+              "type": "string"
+            },
+            {
+              "name": "asin",
+              "type": "string"
+            },
+            {
+              "name": "narrator",
+              "type": "string"
+            },
+            {
+              "name": "request_id",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "name": "Reserve request ID",
+      "id": "de65d873-58ff-57a1-8725-390ee8133bf5",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        688,
+        -80
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open request list').first().json.id }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "request_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Receive from Storywell').first().json.body.id.toLowerCase() }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "request_id": "={{ $('Receive from Storywell').first().json.body.id.toLowerCase() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "request_id",
+              "displayName": "request_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Fill empty entry",
+      "id": "0a0578c2-5d33-5ac0-ba08-b450e4b915a9",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        -80
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "update",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open request list').first().json.id }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "request_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Receive from Storywell').first().json.body.id.toLowerCase() }}"
+            },
+            {
+              "keyName": "decision",
+              "condition": "isEmpty"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "title": "={{ $('Receive from Storywell').first().json.body.book.title }}",
+            "author": "={{ $('Receive from Storywell').first().json.body.book.author }}",
+            "decision": "={{ $('Receive from Storywell').first().json.body.event === 'request.approved' ? 'Approved' : 'Declined' }}",
+            "asin": "={{ $('Receive from Storywell').first().json.body.book.asin ?? '' }}",
+            "narrator": "={{ $('Receive from Storywell').first().json.body.book.narrator ?? '' }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "title",
+              "displayName": "title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "author",
+              "displayName": "author",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "decision",
+              "displayName": "decision",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "asin",
+              "displayName": "asin",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "narrator",
+              "displayName": "narrator",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Read stored entry",
+      "id": "4d946e4b-a3d3-52e6-9c36-990b0e90d05d",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1136,
+        -80
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Open request list').first().json.id }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "request_id",
+              "condition": "eq",
+              "keyValue": "={{ $('Receive from Storywell').first().json.body.id.toLowerCase() }}"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "name": "Check receipt",
+      "id": "09085b6e-0636-5381-ac0d-bec9b4c5781b",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1360,
+        -80
+      ],
+      "parameters": {
+        "respondWith": "noData",
+        "options": {
+          "responseCode": "={{ !$json.decision ? 500 : (\n$json.title === ($('Receive from Storywell').first().json.body.book.title) &&\n$json.author === ($('Receive from Storywell').first().json.body.book.author) &&\n$json.decision === ($('Receive from Storywell').first().json.body.event === 'request.approved' ? 'Approved' : 'Declined') &&\n$json.asin === ($('Receive from Storywell').first().json.body.book.asin ?? '') &&\n$json.narrator === ($('Receive from Storywell').first().json.body.book.narrator ?? '')\n) ? 200 : 409 }}"
+        }
+      }
+    },
+    {
+      "name": "Start here",
+      "id": "8caa3f27-db26-58b0-9762-77565de5cec3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -410
+      ],
+      "parameters": {
+        "width": 480,
+        "height": 330,
+        "color": 4,
+        "content": "## Connect Storywell\n1. Open **Receive from Storywell**. Create a **Header Auth** credential with name `Authorization` and value `Bearer ` followed by a new secret. Keep the space after Bearer.\n2. Publish the workflow and copy the **Production URL**.\n3. In Storywell, open **Settings → Configure webhook**. Enter that HTTPS URL and the secret by itself.\n\n[View the illustrated setup guide](https://thatvirtualboy.com/storywell/webhooks/)"
+      }
+    },
+    {
+      "name": "Where to look",
+      "id": "52eba4d2-58a0-5b53-8f12-3552b9561a7d",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        490,
+        -383
+      ],
+      "parameters": {
+        "width": 710,
+        "height": 200,
+        "color": 5,
+        "content": "## Find your books\nSend one request, then open **Data tables → Storywell Requests** in this project. Each decision is recorded for review. Declines are marked separately. Keep the request ID and decision unchanged so a retry can be checked against the original entry. This workflow never buys, downloads or adds books."
+      }
+    }
+  ],
+  "connections": {
+    "Receive from Storywell": {
+      "main": [
+        [
+          {
+            "node": "Valid book request?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid book request?": {
+      "main": [
+        [
+          {
+            "node": "Open request list",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Invalid request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Open request list": {
+      "main": [
+        [
+          {
+            "node": "Reserve request ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserve request ID": {
+      "main": [
+        [
+          {
+            "node": "Fill empty entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fill empty entry": {
+      "main": [
+        [
+          {
+            "node": "Read stored entry",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read stored entry": {
+      "main": [
+        [
+          {
+            "node": "Check receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}

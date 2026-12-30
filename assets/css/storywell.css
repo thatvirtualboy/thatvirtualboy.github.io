@@ -259,3 +259,27 @@
   .sw-compare th:first-child { padding-left:.88em; width:60% }
   .sw-compare td { width:20% }
 }
+
+/* Webhook setup guide */
+.sw-hooks h3 { font-size:clamp(1.45rem,3vw,1.85rem); margin-top:1.55em }
+.sw-hooks .sw-actions { gap:.45em 1em; margin:1.2em 0 .6em }
+.sw-hooks .sw-actions span,.sw-hooks .sw-fine,.sw-hooks figcaption { color:var(--muted); font-size:.88em }
+.sw-hooks ol { padding-left:1.4em }
+.sw-hooks li { padding-left:.2em; margin-bottom:.85em }
+.sw-hooks figure { background:color-mix(in srgb,var(--accent) 6%,var(--paper)); border-radius:20px; padding:clamp(1em,3.5vw,2em); margin:1.5em 0 }
+.sw-token-example { display:grid; grid-template-columns:1fr 1fr; gap:1.25em }
+.sw-token-example div { padding:1.15em; border-radius:14px; background:var(--paper) }
+.sw-token-example dl,.sw-token-example dd { margin:0 }
+.sw-token-example dt { font-size:.84em; margin-top:.8em; color:var(--muted) }
+.sw-token-example span { border-radius:5px; color:#0b3a38; background:#a5f7e2; padding:.15em .3em }
+.sw-token-example figcaption { grid-column:1/-1 }
+.sw-hook-form { display:grid; grid-template-columns:1fr minmax(200px,29%); align-items:center; gap:2em }
+.sw-hook-form img { display:block; width:100%; height:auto; border-radius:14% / 6.5%; box-shadow:0 5px 16px #0b223528; border:4px solid #111720 }
+.sw-receipts table { width:100%; border-collapse:collapse; font-size:.92em; margin-top:.8em }
+.sw-receipts th,.sw-receipts td { text-align:left; padding:.7em .3em; border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent) }
+.sw-receipts strong { color:var(--accent) }
+@media(max-width:620px) {
+  .sw-token-example,.sw-hook-form { grid-template-columns:1fr; gap:.9em }
+  .sw-hook-form img { width:min(76%,260px); margin:auto }
+  .sw-receipts table { font-size:.84em }
+}

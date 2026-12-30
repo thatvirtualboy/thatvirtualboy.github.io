@@ -1,0 +1,110 @@
+---
+layout: studio
+title: Set up a Storywell webhook
+permalink: /storywell/webhooks/
+description: Keep a list of audiobook requests in n8n or connect an existing automation. Learn where to get your webhook URL and token and how to check your first delivery.
+stylesheet: /assets/css/storywell.css
+---
+<article class="sw sw-guide sw-help sw-hooks">
+  <a href="/storywell/help/">← Storywell help</a>
+  <h1>Send requests to another service.</h1>
+  <p class="sw-opening">A webhook passes book details to a service you choose. For example, you can keep a running list of books your family has requested.</p>
+  <div class="sw-start">
+    <section>
+      <h2>I only use Audiobookshelf.</h2>
+      <p>You can skip this screen. Use <a href="/storywell/help/#requests">Shared Requests</a> to ask for books or review them as an admin. You can approve a title, add the recording yourself and mark it as added.</p>
+    </section>
+    <section>
+      <h2>I want a separate list.</h2>
+      <p>Start with the <a href="#n8n">n8n template</a> below. Your automation service supplies the webhook address and token. Your Audiobookshelf login won’t create them.</p>
+      <p>Already have both? <a href="#connect">Connect in Storywell ↓</a></p>
+    </section>
+  </div>
+
+  <h2 id="n8n">Keep a list in n8n</h2>
+  <p>You’ll need an n8n project you trust, with Data Tables and an HTTPS address your phone can reach. The template creates a table on the first delivery. It records decisions for review and leaves adding books to you.</p>
+  <div class="sw-actions">
+    <a href="/assets/studio/apps/storywell/storywell-requests.json" download="storywell-requests.json">Download n8n workflow ↓</a>
+    <span>JSON · Tested with n8n 2.50.21</span>
+  </div>
+  <p class="sw-fine">New to n8n? <a href="https://docs.n8n.io/choose-n8n/">Explore n8n Cloud or self-hosting</a>. You can keep using Storywell without either.</p>
+
+  <h3>1. Import the file</h3>
+  <p>On a computer, open a new workflow in n8n. In the <strong>…</strong> menu, choose <strong>Import from File</strong> or <strong>Import JSON</strong> and select <code>storywell-requests.json</code>. Use a project where only people who should see the book list have access.</p>
+
+  <h3>2. Make a token</h3>
+  <p>Use your password manager to generate and save a new random string of at least 32 letters and numbers. This is your webhook token. Keep it private and separate from your Audiobookshelf password.</p>
+  <p>Open the first step, <strong>Receive from Storywell</strong>. Under <strong>Header Auth</strong>, create a new credential. Enter <code>Authorization</code> for the header name. For the value, type <code>Bearer</code>, one space, then paste your token.</p>
+  <figure class="sw-token-example">
+    <div>
+      <strong>In n8n</strong>
+      <dl><dt>Name</dt><dd><code>Authorization</code></dd>
+      <dt>Value</dt><dd><code>Bearer <span>your-token</span></code></dd></dl>
+    </div>
+    <div>
+      <strong>In Storywell</strong>
+      <dl><dt>Webhook token</dt><dd><code><span>your-token</span></code></dd></dl>
+    </div>
+    <figcaption>The highlighted parts are the same secret. Replace <code>your-token</code> with the value you generated.</figcaption>
+  </figure>
+
+  <h3>3. Copy the production address</h3>
+  <p>Save the credential, select it on the first step and <strong>Publish</strong> the workflow. Reopen <strong>Receive from Storywell</strong> and copy its HTTPS <strong>Production URL</strong>. The Test URL is temporary.</p>
+
+  <h2 id="connect">Connect in Storywell</h2>
+  <div class="sw-hook-form">
+    <div>
+      <p>Use the device you’ll send requests from. For a shared inbox, that’s the admin’s device.</p>
+      <ol>
+        <li>Open <strong>Settings → Configure webhook</strong>.</li>
+        <li>Paste the full HTTPS address into <strong>Webhook URL</strong> and the secret alone into <strong>Webhook token</strong>.</li>
+        <li>Check the destination and tap <strong>Test &amp; Connect</strong>. Look for <strong>On</strong> in Settings.</li>
+      </ol>
+      <p>This checks that the service responds without sending a book. n8n can pass this check even if the workflow is unpublished or the token is wrong.</p>
+    </div>
+    <img src="/assets/studio/apps/storywell/webhook-setup.webp" alt="Storywell’s Configure webhook screen with the URL and token fields above Test &amp; Connect." width="1170" height="2532" loading="lazy">
+  </div>
+  <h2>Check your first delivery</h2>
+  <p>Choose a book you’re comfortable sharing. Confirm the destination before sending.</p>
+  <ul>
+    <li><strong>Personal library</strong> — Open <strong>Requests</strong> and tap <strong>Send request</strong> on a saved title. With forwarding on, this tab replaces Wish List. You can also request a new title from Search or, for Files, from <strong>Library → + → Request a Book</strong>.</li>
+    <li><strong>Shared inbox</strong> — Choose <strong>Approve &amp; Send</strong> when you’re ready to approve a request.</li>
+  </ul>
+  <p>In your n8n project, open <strong>Data tables → Storywell Requests</strong>. Check that your title appears once. A personal request also appears as <strong>Approved</strong>. If you enable <strong>Send denials too</strong>, forwarded denials appear as <strong>Declined</strong>.</p>
+  <figure class="sw-receipts">
+    <figcaption>Example · Storywell Requests</figcaption>
+    <table>
+      <thead><tr><th scope="col">Title</th><th scope="col">Author</th><th scope="col">Decision</th></tr></thead>
+      <tbody>
+        <tr><td>On a Hill</td><td>Example</td><td><strong>Approved</strong></td></tr>
+        <tr><td>The Quiet Garden</td><td></td><td>Declined</td></tr>
+      </tbody>
+    </table>
+  </figure>
+  <p>Keep the original rows so n8n can recognize a retry. Storywell’s <strong>Requested</strong> status confirms delivery. You’ll see <strong>Play</strong> once Storywell finds the recording in your library.</p>
+
+  <h2>Other setups and troubleshooting</h2>
+  <details>
+    <summary>My admin sent me a private setup.</summary>
+    <p>Only use a setup from someone you trust. It contains a secret. Copy the complete setup and tap <strong>Paste</strong> beside <strong>Private webhook setup</strong>. Check the server and access level, then tap <strong>Test &amp; Connect</strong>. A library code is for signing in to a private gateway.</p>
+  </details>
+  <details>
+    <summary>Can I use another service?</summary>
+    <p>Yes. It needs to accept <a href="/storywell/help/#webhook">Storywell’s JSON event</a> over HTTPS with a bearer token. Ask its admin for the final URL and a dedicated token. URLs with a login, query string, fragment or redirect won’t work.</p>
+    <p>If the service explicitly supports POST only, enter the details, expand <strong>Setup and testing help</strong> and choose <strong>Save without testing</strong>. Private setups always require a successful check.</p>
+  </details>
+  <details>
+    <summary>I connected but don’t see a book.</summary>
+    <p>The check sends nothing to the table. Confirm you sent a new request and used the published Production URL. Check the n8n project, Header Auth credential and space after <code>Bearer</code>. If the delivery is unconfirmed, look for the title before you retry.</p>
+    <p>Use the HTTPS address your phone can reach, with a certificate it trusts. A local service may need your home Wi-Fi. Changing servers won’t forward old requests.</p>
+  </details>
+  <details>
+    <summary>What gets shared and how do I stop?</summary>
+    <p>The service receives the request ID, decision, title, author and any selected edition details. Your Audiobookshelf credentials stay separate. The service can keep book details and logs.</p>
+    <p>Turn off <strong>Forward requests</strong> and tap <strong>Save</strong>. For a remembered setup, use <strong>Forget webhook</strong> to remove it from the device. Revoke the token in your service and manage stored rows there.</p>
+  </details>
+  <footer class="sw-contact">
+    <p>For help with n8n, see <a href="https://docs.n8n.io/workflows/export-import/">importing workflows</a>, <a href="https://docs.n8n.io/integrations/builtin/credentials/webhook/">webhook credentials</a> and <a href="https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.datatable/">Data Tables</a>.</p>
+    <a href="/storywell/help/">Back to Storywell help →</a>
+  </footer>
+</article>

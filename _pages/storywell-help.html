@@ -17,15 +17,16 @@ stylesheet: /assets/css/storywell.css
     </section>
     <section id="server">
       <h2>It’s on Audiobookshelf.</h2>
-      <p>Choose <strong>Audiobookshelf</strong> and tap your server if it appears nearby. Otherwise, type in the address you use to open your library in a browser.</p>
-      <p>Sign in with your usual Audiobookshelf account. Your books and listening progress come with you.</p>
+      <p>Choose <strong>Audiobookshelf</strong>. Enter your server’s IP address and port together, like <code>192.168.1.10:13378</code>, or enter the full HTTPS address you use in your browser.</p>
+      <p>Enter your Audiobookshelf username and password, then sign in. On your home Wi-Fi, <strong>Find nearby</strong> can fill in the server address for you.</p>
+      <p>Listening sync and Shared Requests require HTTPS. If your server uses a private certificate, <a href="#private-https">here’s how to connect</a>.</p>
     </section>
   </div>
 
   <h2>In the middle of a book</h2>
   <details>
     <summary>Can I pick up on my iPad?</summary>
-    <p><strong>Audiobookshelf</strong> keeps your place when you sign in with the same account on both devices. If the positions look different, check <strong>Settings → Sync listening</strong>.</p>
+    <p><strong>Audiobookshelf</strong> can sync your place over HTTPS when you sign in with the same account on both devices. If the positions look different, check <strong>Settings → Sync listening</strong>.</p>
     <p><strong>Using Files?</strong> Import the same recording on both devices, with the tracks in the same order. In a personal library, iCloud Drive can carry your place, bookmarks and playback preferences between them. The audio stays on each device. You’ll find the switch in <strong>Settings → iCloud Sync</strong>.</p>
   </details>
   <details>
@@ -78,29 +79,11 @@ stylesheet: /assets/css/storywell.css
     <p>Yes, on a shared device. When requests are enabled for a local profile, that listener can ask the device’s admin for a book. Those requests stay on that device.</p>
   </details>
 
-  <h2 id="pro">Making Storywell yours</h2>
-  <details>
-    <summary>What does Pro add?</summary>
-    <p>Say you like a faster pace on a walk and a slower voice at bedtime. With Pro you can save both as routines, then switch between them in Now Playing. You can also make shelves, change the look of your player and see your listening calendar.</p>
-    <p>Speed, skip controls, bookmarks and the sleep timer are free. <a href="/storywell/#compare">Compare Free and Pro →</a></p>
-  </details>
-  <details>
-    <summary>Why does my widget say “Open Storywell”?</summary>
-    <p>That’s the shortcut widget. It opens Storywell without putting a book title on your Home Screen. Shared and restricted profiles use it for privacy.</p>
-    <p>In a personal library with Pro, try <strong>Continue Listening</strong> for your current book. Streaming works too. Pin a favorite for <strong>Pinned Books</strong>, or use <strong>Daily Goal</strong> to see how much you’ve listened on this device.</p>
-    <p>If a widget looks out of date, try <strong>Settings → Widgets &amp; daily goal → Refresh widgets</strong>.</p>
-  </details>
-
-  <h2>Library connections</h2>
-  <details>
-    <summary>Why am I seeing a warning about HTTP?</summary>
-    <p>HTTP sends your login and listening activity without encryption. If your library has an HTTPS address, use that one. Only connect over HTTP on a local network you trust.</p>
-  </details>
   <details id="webhook">
     <summary>Do I need a webhook?</summary>
     <p>No. With Shared Requests, the admin can approve a request, add the recording to Audiobookshelf and choose <strong>Mark as added</strong>. Invited listeners never need to configure a webhook.</p>
     <p>A webhook lets an admin forward decisions to a compatible service, such as a task list they’ve set up. A personal account can also send its own requests directly. The service decides what happens next. A webhook alone doesn’t create a shared inbox.</p>
-    <p>Already have an automation? Open <strong>Settings → Configure webhook</strong> on the device you’ll send from. Enter the service’s HTTPS address and a dedicated token, test the connection and save. The test checks the connection without sending a book request.</p>
+    <p><a href="/storywell/webhooks/">Set up a webhook or download the n8n workflow →</a> The guide explains where to get the address and token, how to use <strong>Test &amp; Connect</strong> and how to check your first delivery.</p>
     <details class="sw-developer">
       <summary>Building your own receiver?</summary>
       <p>Accept authenticated <code>OPTIONS</code> checks and JSON <code>POST</code> requests over HTTPS. Verify the bearer token. Use <code>Idempotency-Key</code> to avoid processing a request twice. Return a 2xx response once you accept it.</p>
@@ -116,6 +99,46 @@ stylesheet: /assets/css/storywell.css
 }</code></pre>
       <p>Your service decides what happens next. Keep tokens out of logs and only handle recordings you have permission to use. If a delivery looks uncertain, check your service before retrying.</p>
     </details>
+  </details>
+
+  <h2 id="pro">Making Storywell yours</h2>
+  <details>
+    <summary>What does Pro add?</summary>
+    <p>Say you like a faster pace on a walk and a slower voice at bedtime. With Pro you can save both as routines, then switch between them in Now Playing. You can also make shelves, change the look of your player and see your listening calendar.</p>
+    <p>Speed, skip controls, bookmarks and the sleep timer are free. <a href="/storywell/#compare">Compare Free and Pro →</a></p>
+  </details>
+  <details id="widgets">
+    <summary>How do I show my book on the Home Screen?</summary>
+    <p>Touch and hold the Home Screen, choose <strong>Edit → Add Widget</strong> and search for <strong>Storywell</strong>. Choose the free Storywell widget in either size.</p>
+    <p>Start a book in a standard personal library. You’ll see your progress and the cover when available, even if you’re streaming. Tap anywhere on the widget to open the player without starting playback.</p>
+    <p>To hide your book, go to <strong>Settings → Personalization → Widgets &amp; daily goal</strong> and turn off both <strong>Show cover art</strong> and <strong>Show book titles</strong>.</p>
+  </details>
+  <details>
+    <summary>Why does my widget say “Listen”?</summary>
+    <p>You’ll see <strong>Listen</strong> when there’s no book to pick up. Start a book in your personal library to see progress. Shared and restricted profiles keep book details private, as do Lock Screen shortcuts.</p>
+    <p>If the widget still shows the old Offline button or your progress looks out of date, go to <strong>Settings → Personalization → Widgets &amp; daily goal → Refresh widgets</strong>. Your Home Screen may take a moment to update.</p>
+  </details>
+  <details>
+    <summary>What do the Pro widgets do?</summary>
+    <p>In a standard personal library, <strong>Continue Listening</strong> resumes your book with one tap. <strong>Pinned Books</strong> shows up to three favorites. <strong>Daily Goal</strong> tracks how many minutes you’ve listened today on this device.</p>
+  </details>
+
+  <h2>Library connections</h2>
+  <details>
+    <summary>What if Find nearby doesn’t show my server?</summary>
+    <p>Enter the address yourself. Only servers that announce their address on your Wi-Fi appear in the list. For a local server, join the same Wi-Fi network and allow Local Network access for Storywell in Settings.</p>
+  </details>
+  <details id="private-https">
+    <summary>How do I connect with a private HTTPS certificate?</summary>
+    <p>If your HTTPS address works with a certificate your device already trusts, just enter it on the sign-in screen. Otherwise, tap <strong>Using a private HTTPS gateway?</strong></p>
+    <p><strong>Have a library code?</strong> Join the gateway’s Wi-Fi, enter the code and tap <strong>Verify gateway</strong>. Your admin can find it on a connected device under <strong>Settings → Audiobookshelf → Show library code</strong>. If discovery fails, ask them to choose <strong>Copy setup</strong> and send it to you privately. Paste it in Storywell.</p>
+    <p><strong>Setting up the first device?</strong> Choose <strong>Use a certificate file</strong>. Enter the full HTTPS address for Audiobookshelf or the IP and port for a Storywell gateway. Choose the public issuer certificate (PEM or DER) from Files. Get it directly from your server or admin and keep the private key on the server.</p>
+    <p>Once Storywell verifies the connection, sign in with your own Audiobookshelf username and password.</p>
+  </details>
+  <details>
+    <summary>Why does the button say “Sign In over HTTP”?</summary>
+    <p>A local IP address and port usually connect over HTTP. Your password and listening activity travel without encryption. Use this option only on Wi-Fi you trust. When you reopen a saved HTTP account, Storywell asks before reconnecting.</p>
+    <p>With HTTP, new listening progress and bookmarks stay on this device. For listening sync and Shared Requests, use the full HTTPS address your server provides.</p>
   </details>
   <footer class="sw-contact">
     <h2>Still stuck?</h2>
