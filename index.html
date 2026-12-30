@@ -2,6 +2,7 @@
 layout: studio
 title: Indie apps, videos, and articles
 description: Discover indie apps, videos, and writing about technology from That Virtual Boy.
+spotlight_apps: [Route 25, Skydex, Golden TCG, Storywell]
 shelf_apps: [Artbox, Pixel Paws, Hello There, Bento|Craft]
 ---
 {% if paginator.page > 1 %}
@@ -10,35 +11,43 @@ shelf_apps: [Artbox, Pixel Paws, Hello There, Bento|Craft]
 {% else %}
 <h1 class="sr">That Virtual Boy — indie apps, videos, and articles</h1>
 <section class="hero" id="app-spotlight" aria-label="Featured apps" aria-roledescription="carousel">
-{% for app in site.data.studio_apps limit:3 %}
+{% for name in page.spotlight_apps %}
+{% assign app = site.data.studio_apps | where: "name", name | first %}
 <article class="slide s{{ forloop.index }}" {% unless forloop.first %}hidden{% endunless %}>
 <div class="scene">
-{% case forloop.index %}{% when 1 %}
+{% case name %}{% when "Route 25" %}
+{% assign pitch = "A home for Pokémon card collectors. Build your binder, share your pulls, and find your next trade." %}
 <div class="screen-group" role="img" aria-label="The thatvirtualboy trainer profile between a Pikachu card and the Route 25 feed">
   <img class="screen-left" src="/assets/studio/route-card.webp" alt="">
   <img class="screen-right" src="/assets/studio/route-feed.webp" alt="">
   <img class="screen-lead" src="/assets/studio/route-trainer-profile.webp" alt="">
 </div>
-{% when 2 %}
+{% when "Skydex" %}
+{% assign pitch = "Discover Pokémon in the weather outside your window. Check the forecast and grow your pixel Pokédex." %}
 <div class="skydex-devices" role="img" aria-label="Mightyena appears in cloudy weather on iPhone, alongside the ten-day forecast on iPhone Duo">
   <img class="skydex-phone" src="/assets/studio/skydex-mightyena.webp" width="500" height="991" alt="">
   <img class="skydex-duo" src="/assets/studio/skydex-duo-forecast.webp" width="900" height="659" alt="">
 </div>
-{% else %}
+{% when "Golden TCG" %}
+{% assign pitch = "From KPop Demon Hunters to My Little Pony, give your KAYOU cards a home." %}
 <div class="screen-group" role="img" aria-label="Golden TCG’s Binder with Rumi and Mira cards, flanked by pinned sets and the character browser">
   <img class="screen-left" src="/assets/studio/golden-pinned-sets.webp" alt="">
   <img class="screen-right" src="/assets/studio/golden-characters.webp" alt="">
   <img class="screen-lead" src="/assets/studio/golden-binder.webp" alt="">
 </div>
+{% when "Storywell" %}
+{% assign pitch = "Bring your audiobooks from Files or Audiobookshelf. Pick up where you left off on iPhone, iPad, or CarPlay." %}
+<img class="storywell-devices" src="/assets/studio/apps/storywell/press.webp" width="960" height="540" alt="Storywell’s library and the audiobook players for Treasure Island and Alice’s Adventures in Wonderland">
 {% endcase %}
 </div>
 <div class="hero-copy"><div class="eyebrow"><b>✦</b> APP SPOTLIGHT</div>
-<h2>{{ app.name }}</h2><p>{% case forloop.index %}{% when 1 %}A home for Pokémon card collectors. Build your binder, share your pulls, and find your next trade.{% when 2 %}Discover Pokémon in the weather outside your window. Check the forecast and grow your pixel Pokédex.{% else %}From KPop Demon Hunters to My Little Pony, give your KAYOU cards a home.{% endcase %}</p>
+<h2>{{ app.name }}</h2><p>{{ pitch }}</p>
 <a class="hero-link" href="{{ app.url }}">Explore {{ app.name }} <span>↗</span></a></div>
 </article>{% endfor %}
 <div class="controls" role="group" aria-label="App spotlight controls">
   <button type="button" class="rotation-toggle" aria-controls="app-spotlight" aria-label="Pause spotlight rotation" hidden></button>
-  {% for app in site.data.studio_apps limit:3 %}
+  {% for name in page.spotlight_apps %}
+  {% assign app = site.data.studio_apps | where: "name", name | first %}
   <button type="button" class="app-selector" aria-label="Feature {{ app.name }}" aria-pressed="{{ forloop.first }}">
     <img src="{{ app.icon }}" alt="" width="22" height="22">{{ app.name }}
     <span class="rotation-track" aria-hidden="true"><span></span></span>

@@ -137,6 +137,21 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   --scene-art: url("/assets/studio/golden-cards.svg");
 }
 
+.s4 .scene {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background: linear-gradient(var(--scene-angle, 105deg), #0c1d37, #103751 58%, #0b253e);
+}
+.storywell-devices {
+  width: 62%;
+  height: auto;
+  margin-right: -2%;
+  mask-image: linear-gradient(to right, transparent, black 15%),
+              linear-gradient(transparent, black 8%, black 92%, transparent);
+  mask-composite: intersect;
+}
+
 /* Keep the artwork behind the devices, fading out where the copy starts. */
 .s2 .scene, .s3 .scene {
   isolation: isolate;
@@ -491,6 +506,17 @@ footer > a:last-child {
     max-width: 440px;
     margin-inline: auto;
   }
+  .s4 .scene {
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .storywell-devices {
+    flex: none;
+    width: clamp(380px, 118%, 470px);
+    margin: 0;
+    mask-image: linear-gradient(to right, transparent, black 13%, black 87%, transparent),
+                linear-gradient(transparent, black 9%);
+  }
   .screen-group {
     inset: 49% 2% 0;
     max-width: 450px;
@@ -805,6 +831,7 @@ footer > a:last-child {
 
 @media (min-width: 621px) and (max-width: 1000px) {
   .notes-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .hero .controls .app-selector { padding-inline: 10px; }
 }
 @media (max-width: 620px) {
   .hero .controls {
@@ -841,6 +868,14 @@ footer > a:last-child {
   }
 }
 
-@media (max-width: 390px) {
-  .hero .controls img { display: none; }
+@media (max-width: 520px) {
+  .hero .controls .rotation-toggle { flex-basis: 36px; }
+  .hero .controls .app-selector {
+    flex: 1 0 auto;
+    flex-direction: column;
+    gap: 3px;
+    padding: 4px 1px 9px;
+    font-size: clamp(10px, 2.95vw, 12px);
+    white-space: nowrap;
+  }
 }
