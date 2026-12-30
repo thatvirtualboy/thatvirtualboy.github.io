@@ -2,7 +2,7 @@
 layout: studio
 title: Storywell Audiobook Player
 permalink: /storywell/
-description: Storywell is a free audiobook player for iPhone and iPad. Import from Files, share a library with iCloud Drive or connect to Audiobookshelf.
+description: Storywell is a free audiobook player for families on iPhone and iPad. Share an iCloud Library or one iPad. Everyone keeps their own place and bookmarks.
 image: /assets/studio/apps/storywell/icon.png
 stylesheet: /assets/css/storywell.css
 features:
@@ -64,7 +64,32 @@ features:
   <section class="sw-intro" id="listen">
     <p class="sw-label">Your library</p>
     <h2>Start with the books you have.</h2>
-    <p>Import books from Files and <a href="/storywell/help/#series">organize them into series</a>, or connect to Audiobookshelf. With <a href="/storywell/help/#icloud-library">iCloud Library</a>, share a folder or join one by invitation. Everyone keeps their own place in the same book.</p>
+    <p>Import books from Files, open an iCloud Drive folder or connect to Audiobookshelf. Listen offline and <a href="/storywell/help/#series">organize your saved books into series</a>.</p>
+  </section>
+
+  <section class="sw-family sw-band" id="family" aria-labelledby="sw-family-title">
+    <div class="sw-feature-copy">
+      <p class="sw-label">Family listening · Free</p>
+      <h2 id="sw-family-title">Same book.<br><em>Different chapters.</em></h2>
+      <p>We’re building Storywell to be the best audiobook player for families.</p>
+      <dl>
+        <div>
+          <dt><a href="/storywell/help/#local-profiles">Share one iPad <span aria-hidden="true">→</span></a></dt>
+          <dd>Give each listener a passcode and private bookmarks. Set age limits and choose which books kids can play.</dd>
+        </div>
+        <div>
+          <dt><a href="/storywell/help/#icloud-library">Share an iCloud folder <span aria-hidden="true">→</span></a></dt>
+          <dd>Invite family to your iCloud Library. Each listener can stream prepared books, download others and keep their place on their own device.</dd>
+        </div>
+      </dl>
+    </div>
+    <div class="sw-places" role="group" aria-label="Example listening positions in Treasure Island">
+      <img src="/assets/studio/apps/storywell/cover-island.webp" loading="lazy" width="520" height="520" alt="Treasure Island">
+      <div class="sw-progress">
+        <div><strong>Alex</strong>Chapter 3<i aria-hidden="true"></i></div>
+        <div><strong>Sam</strong>Chapter 5<i aria-hidden="true"></i></div>
+      </div>
+    </div>
   </section>
 
   <section class="sw-spread" aria-labelledby="sw-player-title">
@@ -164,27 +189,17 @@ features:
     </div>
   </section>
 
-  <div class="sw-pair">
-    <section class="sw-profiles">
-      <p class="sw-label">Local profiles</p>
-      <h2>Share a device. Keep your place.</h2>
-      <p>Share one iPad with separate passcodes and bookmarks. Choose which books each <a href="/storywell/help/#local-profiles">profile</a> can play, including prepared books streamed from iCloud.</p>
-      <div class="sw-places" role="group" aria-label="Example listening positions in Treasure Island">
-        <img src="/assets/studio/apps/storywell/cover-island.webp" loading="lazy" width="520" height="520" alt="Treasure Island">
-        <div><strong>Alex</strong>Chapter 3<i></i></div>
-        <div><strong>Sam</strong>Chapter 5<i></i></div>
-      </div>
-    </section>
-    <section class="sw-style">
+  <section class="sw-style sw-band" aria-labelledby="sw-style-title">
+    <div>
       <p class="sw-label">Personalization · Pro</p>
-      <h2>Make it yours.</h2>
+      <h2 id="sw-style-title">Make it yours.</h2>
       <p>Pick an app icon and tint, then put your favorite books on your Home Screen. Turn your listening highlights into a keepsake to share.</p>
-      <div class="sw-icons" aria-hidden="true">
-        {% assign sw_icons = "lagoon,iris,coral,citrus,graphite,cinema,bronze,marquee" | split: "," %}
-        {% for icon in sw_icons %}<img src="/assets/studio/apps/storywell/icon-{{ icon }}.webp" width="180" height="180" loading="lazy" alt="">{% endfor %}
-      </div>
-    </section>
-  </div>
+    </div>
+    <div class="sw-icons" aria-hidden="true">
+      {% assign sw_icons = "lagoon,iris,coral,citrus,graphite,cinema,bronze,marquee" | split: "," %}
+      {% for icon in sw_icons %}<img src="/assets/studio/apps/storywell/icon-{{ icon }}.webp" width="180" height="180" loading="lazy" alt="">{% endfor %}
+    </div>
+  </section>
 
   <section class="sw-devices" id="devices" aria-labelledby="sw-devices-title">
     <p class="sw-label">Storywell across devices</p>
