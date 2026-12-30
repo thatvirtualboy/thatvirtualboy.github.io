@@ -2,15 +2,17 @@
 layout: studio
 title: Storywell Audiobook Player
 permalink: /storywell/
-description: A free audiobook player for iPhone and iPad that takes its colors from each book’s cover. Bring your books from Files or Audiobookshelf.
+description: Listen to your own audiobooks for free on iPhone and iPad. Bring books from Files or Audiobookshelf, listen offline and pick up where you left off.
 image: /assets/studio/apps/storywell/icon.png
 stylesheet: /assets/css/storywell.css
 features:
-  - label: "Match the player to each book’s cover"
-    tier: free
   - label: "Bring books from Files or Audiobookshelf"
     tier: free
+  - label: "Organize imported books into series offline"
+    tier: free
   - label: "Stream and listen offline"
+    tier: free
+  - label: "Replay the last few seconds with Smart Rewind"
     tier: free
   - label: "Adjust speed, skip time and the sleep timer"
     tier: free
@@ -20,9 +22,9 @@ features:
     tier: free
   - label: "Share requests and review suggestions"
     tier: free
-  - label: "Check listening totals and your year in books"
+  - label: "See daily, weekly and yearly listening totals"
     tier: free
-  - label: "See your book’s cover and progress on your Home Screen"
+  - label: "Resume and pause from a Home Screen widget"
     tier: free
   - label: "Save routines for walks, bedtime and more"
     tier: pro
@@ -40,9 +42,12 @@ features:
     <div class="sw-copy">
       <p class="sw-brand"><img src="/assets/studio/apps/storywell/icon.png" alt="" width="62" height="62">Storywell</p>
       <h1>One more<br><em>chapter.</em></h1>
-      <p class="sw-lead">An audiobook player for iPhone and iPad. Bring your books from Files or Audiobookshelf and pick up right where you left off.</p>
-      <div class="sw-actions"><a href="#listen">Explore the player <span aria-hidden="true">↓</span></a><a href="/storywell/help/">Get help <span aria-hidden="true">↗</span></a></div>
-      <p class="sw-note">In development · <a href="#compare">Compare Free and Pro</a> · <a href="#press">Press kit</a></p>
+      <p class="sw-lead">A free audiobook player for iPhone and iPad. Listen offline and pick up where you left off. No subscription or Storywell account needed.</p>
+      <div class="sw-actions">
+        <a href="#listen">Explore the player <span aria-hidden="true">↓</span></a>
+        <a href="#compare">Compare Free &amp; Pro</a>
+      </div>
+      <p class="sw-note">In development · <a href="#press">Press kit</a></p>
     </div>
     <div class="sw-art">
       <div class="sw-fan">
@@ -55,20 +60,20 @@ features:
   <section class="sw-intro" id="listen">
     <p class="sw-label">Your library</p>
     <h2>Start with the books you have.</h2>
-    <p>Bring a book from local files or sign in to Audiobookshelf. Listen offline with imports and permitted downloads. No separate Storywell account needed.</p>
+    <p>Import a book from Files or sign in to Audiobookshelf. Your imports are ready to play offline, and you can <a href="/storywell/help/#series">organize them into series</a> for free.</p>
   </section>
 
   <section class="sw-spread" aria-labelledby="sw-player-title">
     <div class="sw-duo"><img src="/assets/studio/apps/storywell/duo.webp" width="1580" height="1112" loading="lazy" alt="The Secret Garden open on iPhone Duo with the cover beside the controls."></div>
     <div>
-      <h2 id="sw-player-title">From cover to controls.</h2>
-      <p>Switch books and the player picks up a color from the new cover for the background and progress bar. <a href="/storywell/help/#player-colors">Cover matching</a> is free and on by default.</p>
+      <h2 id="sw-player-title">Set your own pace.</h2>
+      <p>Adjust the speed, jump to a chapter or bookmark a favorite line with a note, all from Now Playing.</p>
       <h3>Back after a break?</h3>
-      <p>Smart Rewind replays a few seconds without leaving the chapter. Bookmark a favorite line and add a note.</p>
-      <h3>Just one more chapter?</h3>
+      <p>Smart Rewind replays the last few seconds to help you find your place.</p>
+      <h3>One more chapter?</h3>
       <p>See how much time is left at your speed. Set the sleep timer to stop at the end of this chapter or the next.</p>
       <h3>Keep listening on iPad.</h3>
-      <p>Your place syncs across devices whether you use Audiobookshelf or local files.</p>
+      <p>Sync your place with Audiobookshelf, or import the same recording on both devices and use iCloud Drive.</p>
     </div>
   </section>
 
@@ -102,11 +107,27 @@ features:
     </div>
   </section>
 
+  <section class="sw-shelves sw-band" id="shelves" aria-labelledby="sw-shelf-title">
+    <div class="sw-feature-copy">
+      <p class="sw-label">Smart shelves · Pro</p>
+      <h2 id="sw-shelf-title">Always know what to <em>listen to next.</em></h2>
+      <p>Handpick a few favorites for a road trip, or let Smart Shelves update automatically as you listen.</p>
+      <dl class="sw-rules">
+        <div><dt>Next in each series</dt><dd>See the first unfinished book in every series, including the one you’re halfway through.</dd></div>
+        <div><dt>Short listens</dt><dd>Pick a length and find books that fit, shortest first.</dd></div>
+        <div><dt>Saved offline</dt><dd>See what’s ready before you lose signal.</dd></div>
+      </dl>
+    </div>
+    <div class="sw-shelf-art">
+      <div class="sw-mockup"><img src="/assets/studio/apps/storywell/smartshelves.webp" width="800" height="1740" loading="lazy" alt="Storywell Shelves with Favorites, Short listens, Saved offline, Unstarted and a handpicked Road trip collection."></div>
+    </div>
+  </section>
+
   <section class="sw-inbox" id="requests" aria-labelledby="sw-request-title">
     <div class="sw-request-copy">
       <p class="sw-label">Shared requests</p>
       <h2 id="sw-request-title">From request to <em>Play.</em></h2>
-      <p>Does your family share an Audiobookshelf library? The admin can invite listeners through iCloud so everyone can ask for their next book right in Storywell.</p>
+      <p>Families who share an Audiobookshelf library can request books right in Storywell. The library admin invites listeners through iCloud.</p>
       <fieldset class="sw-steps">
         <legend class="sw-reader">Follow an example request for Alice’s Adventures in Wonderland</legend>
         <label>
@@ -139,27 +160,11 @@ features:
     </div>
   </section>
 
-  <section class="sw-shelves sw-band" id="shelves" aria-labelledby="sw-shelf-title">
-    <div class="sw-feature-copy">
-      <p class="sw-label">Smart shelves · Pro</p>
-      <h2 id="sw-shelf-title">Always know what to <em>listen to next.</em></h2>
-      <p>Handpick a few favorites for a road trip, or choose a rule and let the shelf update as you listen.</p>
-      <dl class="sw-rules">
-        <div><dt>Next in each series</dt><dd>See the first unfinished book in every series, including the one you’re halfway through.</dd></div>
-        <div><dt>Short listens</dt><dd>Pick a length and find books that fit, shortest first.</dd></div>
-        <div><dt>Saved offline</dt><dd>See what’s ready before you lose signal.</dd></div>
-      </dl>
-    </div>
-    <div class="sw-shelf-art">
-      <div class="sw-mockup"><img src="/assets/studio/apps/storywell/smartshelves.webp" width="800" height="1740" loading="lazy" alt="Storywell Shelves with Favorites, Short listens, Saved offline, Unstarted and a handpicked Road trip collection."></div>
-    </div>
-  </section>
-
   <div class="sw-pair">
     <section class="sw-profiles">
       <p class="sw-label">Local profiles</p>
-      <h2>One iPad. Everyone keeps their place.</h2>
-      <p>Share a local library with separate passcodes, bookmarks and progress. Choose which books each listener can open.</p>
+      <h2>Share a device. Keep your place.</h2>
+      <p>Each listener gets a passcode, their own bookmarks and access to the books you choose.</p>
       <div class="sw-places" role="group" aria-label="Example listening positions in Treasure Island">
         <img src="/assets/studio/apps/storywell/cover-island.webp" loading="lazy" width="520" height="520" alt="Treasure Island">
         <div><strong>Alex</strong>Chapter 3<i></i></div>
@@ -171,16 +176,67 @@ features:
       <h2>Make it yours.</h2>
       <p>Pick an app icon and tint, then put your favorite books on your Home Screen. Turn your listening highlights into a keepsake to share.</p>
       <div class="sw-icons" aria-hidden="true">
-        {% assign sw_icons = "grove,aurora,iris,coral,citrus,cinema,dusk,lagoon" | split: "," %}
-        {% for color in sw_icons %}<img src="/assets/studio/apps/storywell/icon-{{ color }}.webp" width="180" height="180" loading="lazy" alt="">{% endfor %}
+        {% assign sw_icons = "lagoon,iris,coral,citrus,graphite,cinema,bronze,marquee" | split: "," %}
+        {% for icon in sw_icons %}<img src="/assets/studio/apps/storywell/icon-{{ icon }}.webp" width="180" height="180" loading="lazy" alt="">{% endfor %}
       </div>
     </section>
   </div>
 
+  <section class="sw-devices" id="devices" aria-labelledby="sw-devices-title">
+    <p class="sw-label">Storywell across devices</p>
+    <h2 id="sw-devices-title">Listen <em>everywhere.</em></h2>
+    <p>Listen with CarPlay on the drive home, then send the next chapter to HomePod with AirPlay. Pick up on iPad or add Storywell’s small widget to Apple HomeView.</p>
+    <div class="sw-lineup" role="img" aria-label="Storywell’s iPhone library and iPad player alongside Treasure Island in CarPlay, a white HomePod mini and the small Resume widget on Apple HomeView.">
+      <div class="sw-tablet"><img src="/assets/studio/apps/storywell/player-ipad.webp" width="900" height="1200" loading="lazy" alt=""></div>
+      <div class="sw-dash">
+        <div class="sw-dash-screen">
+          <div class="sw-dash-rail">
+            <b>9:41</b>
+            <img src="/assets/studio/apps/storywell/icon.png" width="62" height="62" alt="" loading="lazy">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="11" height="18" rx="2"/><rect x="15" y="3" width="7" height="8" rx="2"/><rect x="15" y="13" width="7" height="8" rx="2"/></svg>
+          </div>
+          <div class="sw-dash-meta">
+            <b>Treasure Island</b>
+            <span>Robert Louis Stevenson</span>
+            <i class="sw-book-progress"></i>
+            <svg viewBox="0 0 154 32" aria-hidden="true" fill="currentColor">
+              <path d="M10 16 26 5v22zM5 5h4v22H5zM144 16 128 5v22zM145 5h4v22h-4z"/>
+              <rect x="65" y="2" width="9" height="28" rx="2"/><rect x="80" y="2" width="9" height="28" rx="2"/>
+            </svg>
+          </div>
+          <img class="sw-dash-cover" src="/assets/studio/apps/storywell/cover-island.webp" alt="" loading="lazy" width="520" height="520">
+        </div>
+      </div>
+      <div class="sw-handset"><img src="/assets/studio/apps/storywell/shelf.webp" width="800" height="1740" loading="lazy" alt=""></div>
+      <div class="sw-home">
+        <svg class="sw-home-photo" viewBox="241 38 476 564" aria-hidden="true" focusable="false">
+          <defs>
+            <clipPath id="sw-home-outline">
+              <path d="M340 38.75H618
+                       C681 38.75 716 73.75 716 136.75V414.5
+                       C716 477.5 681 512.5 618 512.5H340
+                       C277 512.5 242 477.5 242 414.5V136.75
+                       C242 73.75 277 38.75 340 38.75Z"/>
+              <path d="M352 510h254v66q0 22-24 23q-103 4-206 0q-24-1-24-23Z"/>
+            </clipPath>
+          </defs>
+          <image href="/assets/studio/apps/storywell/homeview.jpg" width="960" height="640" clip-path="url(#sw-home-outline)"/>
+        </svg>
+        <div class="sw-home-screen">
+          <div class="sw-home-clock">9:41<span>Monday, June 8</span></div>
+          <img src="/assets/studio/apps/storywell/widget-resume.webp" alt="" width="493" height="493" loading="lazy">
+        </div>
+      </div>
+      <div class="sw-homepod">
+        <img src="/assets/studio/apps/storywell/homepod-mini.webp" alt="" width="1080" height="880" loading="lazy">
+      </div>
+    </div>
+  </section>
+
   <section class="sw-compare" id="compare" aria-labelledby="compare-heading">
     <p class="sw-label">Free &amp; Pro</p>
     <h2 id="compare-heading">Listen for free.</h2>
-    <p>From the first chapter to the last, the player is free. Pro adds a few ways to make it feel like yours, with one purchase and no subscription.</p>
+    <p class="sw-price"><strong>Storywell Pro · $14.99 in the US</strong> An optional one-time purchase adds listening routines, Smart Shelves and extra widgets. Family Sharing is included.</p>
     <div class="sw-table-wrap">
       <table aria-label="Features in Storywell Free and Storywell Pro">
         <thead><tr><th scope="col">What’s included</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
@@ -200,7 +256,7 @@ features:
         </tbody>
       </table>
     </div>
-    <p class="sw-fine">Storywell Pro will cost $14.99 in the US, paid once with Family Sharing included. You bring the audiobooks. Downloads and requests depend on your library settings. Tap the free <a href="/storywell/help/#widgets">Storywell widget</a> to open the player without starting playback. Only standard personal libraries show book details on the Home Screen.</p>
+    <p class="sw-fine">You bring the audiobooks. Audiobookshelf downloads and requests depend on your library permissions. The free <a href="/storywell/help/#widgets">Storywell widget</a> offers Resume and Pause for standard personal libraries.</p>
   </section>
   <section class="sw-press" id="press" aria-labelledby="sw-press-title">
     <img src="/assets/studio/apps/storywell/press.webp" alt="Storywell’s library and player on three iPhones against an illustrated evening sky." width="960" height="540" loading="lazy">
