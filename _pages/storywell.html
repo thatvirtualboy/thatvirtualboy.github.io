@@ -2,10 +2,12 @@
 layout: studio
 title: Storywell Audiobook Player
 permalink: /storywell/
-description: Bring audiobooks from Files or Audiobookshelf to a chapter-aware player for iPhone and iPad.
+description: A free audiobook player for iPhone and iPad that takes its colors from each book’s cover. Bring your books from Files or Audiobookshelf.
 image: /assets/studio/apps/storywell/icon.png
 stylesheet: /assets/css/storywell.css
 features:
+  - label: "Match the player to each book’s cover"
+    tier: free
   - label: "Bring books from Files or Audiobookshelf"
     tier: free
   - label: "Stream and listen offline"
@@ -26,7 +28,7 @@ features:
     tier: pro
   - label: "Pin favorites and build personal shelves"
     tier: pro
-  - label: "Pick a new app icon, tint or cover color"
+  - label: "Choose an app icon and tint"
     tier: pro
   - label: "See your listening calendar and make keepsakes"
     tier: pro
@@ -37,8 +39,8 @@ features:
   <header class="sw-hero">
     <div class="sw-copy">
       <p class="sw-brand"><img src="/assets/studio/apps/storywell/icon.png" alt="" width="62" height="62">Storywell</p>
-      <h1>One more<br><em>chapter.</em></h1>
-      <p class="sw-lead">An audiobook player for iPhone and iPad. Bring your books from Files or Audiobookshelf and pick up right where you left off.</p>
+      <h1>Listen<br><em>in color.</em></h1>
+      <p class="sw-lead">A beautiful, free audiobook player for iPhone and iPad. Each book’s cover sets the colors in Now Playing.</p>
       <div class="sw-actions"><a href="#listen">Explore the player <span aria-hidden="true">↓</span></a><a href="/storywell/help/">Get help <span aria-hidden="true">↗</span></a></div>
       <p class="sw-note">In development · <a href="#compare">Compare Free and Pro</a> · <a href="#press">Press kit</a></p>
     </div>
@@ -59,8 +61,10 @@ features:
   <section class="sw-spread" aria-labelledby="sw-player-title">
     <div class="sw-duo"><img src="/assets/studio/apps/storywell/duo.webp" width="1580" height="1112" loading="lazy" alt="The Secret Garden open on iPhone Duo with the cover beside the controls."></div>
     <div>
-      <h2 id="sw-player-title">It remembers more than your place.</h2>
-      <p>Bookmark a favorite line and add a note. When you come back after a break, Smart Rewind replays a few seconds without leaving the chapter.</p>
+      <h2 id="sw-player-title">From cover to controls.</h2>
+      <p>Switch books and the player picks up a color from the new cover for the background and progress bar. <a href="/storywell/help/#player-colors">Cover matching</a> is free and on by default.</p>
+      <h3>Back after a break?</h3>
+      <p>Smart Rewind replays a few seconds without leaving the chapter. Bookmark a favorite line and add a note.</p>
       <h3>Just one more chapter?</h3>
       <p>See how much time is left at your speed. Set the sleep timer to stop at the end of this chapter or the next.</p>
       <h3>Keep listening on iPad.</h3>
@@ -165,7 +169,7 @@ features:
     <section class="sw-style">
       <p class="sw-label">Personalization · Pro</p>
       <h2>Make it yours.</h2>
-      <p>Pick an icon and tint, match the player to your book cover and put favorites on your Home Screen. Turn your listening highlights into a keepsake to share.</p>
+      <p>Pick an app icon and tint, then put your favorite books on your Home Screen. Turn your listening highlights into a keepsake to share.</p>
       <div class="sw-icons" aria-hidden="true">
         {% assign sw_icons = "grove,aurora,iris,coral,citrus,cinema,dusk,lagoon" | split: "," %}
         {% for color in sw_icons %}<img src="/assets/studio/apps/storywell/icon-{{ color }}.webp" width="180" height="180" loading="lazy" alt="">{% endfor %}
@@ -196,7 +200,7 @@ features:
         </tbody>
       </table>
     </div>
-    <p class="sw-fine">Pro is planned at $14.99 in the US, paid once. You bring the audiobooks. Downloads and requests depend on your library settings. Tap the free <a href="/storywell/help/#widgets">Storywell widget</a> to open the player without starting playback. Only standard personal libraries show book details on the Home Screen.</p>
+    <p class="sw-fine">Storywell Pro will cost $14.99 in the US, paid once with Family Sharing included. You bring the audiobooks. Downloads and requests depend on your library settings. Tap the free <a href="/storywell/help/#widgets">Storywell widget</a> to open the player without starting playback. Only standard personal libraries show book details on the Home Screen.</p>
   </section>
   <section class="sw-press" id="press" aria-labelledby="sw-press-title">
     <img src="/assets/studio/apps/storywell/press.webp" alt="Storywell’s library and player on three iPhones against an illustrated evening sky." width="960" height="540" loading="lazy">
