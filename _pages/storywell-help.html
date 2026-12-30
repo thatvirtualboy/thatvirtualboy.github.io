@@ -2,18 +2,18 @@
 layout: studio
 title: Storywell help
 permalink: /storywell/help/
-description: Find your first audiobook, keep your place across devices, and share book requests with your library.
+description: Import audiobooks from Files, share an iCloud Drive folder, or connect to Audiobookshelf. Learn how each listener can keep their place.
 stylesheet: /assets/css/storywell.css
 ---
 <article class="sw sw-guide sw-help">
   <a href="/storywell/">← Storywell</a>
   <h1>Let’s get listening.</h1>
-  <p class="sw-opening">Have a book in mind? The easiest way to get started depends on where you keep it.</p>
+  <p class="sw-opening">Start with a book in Files, an <a href="#icloud-library">iCloud Drive folder</a> or your Audiobookshelf server.</p>
   <div class="sw-start">
     <section id="files">
       <h2>It’s in Files.</h2>
-      <p>Choose <strong>On this device → Just me</strong>. Tap <strong>+</strong> in your Library and pick the audiobook. An MP3 or M4B without copy protection is a great place to start.</p>
-      <p>If the book came in parts, select them together. You’ll get a chance to check the order before you import.</p>
+      <p>Choose <strong>Add my own books → Just me</strong>. Tap <strong>+</strong> in your Library and pick the audiobook. An MP3 or M4B without copy protection is a great place to start.</p>
+      <p>If the book came in parts, select them together and check the order before you import. Storywell saves a copy on this device. Keep your originals in Files.</p>
     </section>
     <section id="server">
       <h2>It’s on Audiobookshelf.</h2>
@@ -22,6 +22,30 @@ stylesheet: /assets/css/storywell.css
       <p>Listening sync and Shared Requests require HTTPS. If your server uses a private certificate, <a href="#private-https">here’s how to connect</a>.</p>
     </section>
   </div>
+
+  <h2 id="icloud-library">iCloud Library</h2>
+  <p>Connect one folder in iCloud Drive for free. Choose <strong>iCloud Library</strong> at setup. If you already use Files in Storywell, open <strong>Settings → Connect iCloud Library</strong>.</p>
+  <details open>
+    <summary>How do I join a folder someone shared with me?</summary>
+    <p>Accept the invitation with the Apple Account the owner invited. Wait for the folder to appear in <strong>Files → Shared</strong>. In Storywell, tap <strong>Subscribe → Choose Shared Folder</strong> and select the folder itself in iCloud Drive.</p>
+    <p>Each listener keeps their own place and bookmarks. If a new book hasn’t appeared yet, let iCloud finish syncing, then pull down in Library to refresh.</p>
+  </details>
+  <details>
+    <summary>How do I share my own collection?</summary>
+    <p>In Files, create an iCloud Drive folder just for books you have permission to share. Everyone you invite can download everything in it, including future additions. In Storywell, tap <strong>My folder → Choose My Folder</strong> and select it.</p>
+    <p>In Files, touch and hold the folder, then tap <strong>Share</strong>. Choose <strong>Share a Link</strong> or <strong>Collaborate</strong>, depending on your system. Limit access to invited people, allow viewing and downloading only, then send the link. <strong>Send a Copy</strong> won’t include future updates.</p>
+  </details>
+  <details>
+    <summary>Can I listen before the whole book downloads?</summary>
+    <p>Tap <strong>Listen</strong> on a prepared book. Storywell gets the current part and queues the next one. For ordinary audio files, tap the download icon first. You’ll find saved books under <strong>On This Device</strong>.</p>
+    <p>To prepare a book as the folder owner, tap <strong>Publish a Book</strong>. Choose a DRM-free M4B longer than five minutes with a single AAC audio track. Tap <strong>Prepare Copy</strong>, keep Storywell open, then choose <strong>Save with Files</strong> and save the entire folder in your iCloud Library.</p>
+    <p>Preparation needs room for another copy on your device. Keeping both versions in iCloud takes roughly twice the space. You can keep the original safely elsewhere and share only the prepared copy.</p>
+  </details>
+  <details>
+    <summary>How do I stop sharing?</summary>
+    <p>In <strong>Files → Shared</strong>, use <strong>Manage Shared Folder</strong> to remove someone or stop sharing. Changes can take time to reach other devices. People keep any copies they’ve saved.</p>
+    <p>To disconnect Storywell on this device, open the cloud menu in Library and choose <strong>Disconnect Folder</strong>. This leaves invitations in place. If you reconnect, review streaming access for local profiles again.</p>
+  </details>
 
   <h2>In the middle of a book</h2>
   <details id="series" open>
@@ -36,16 +60,19 @@ stylesheet: /assets/css/storywell.css
   <details>
     <summary>Can I pick up on my iPad?</summary>
     <p><strong>Audiobookshelf</strong> can sync your place over HTTPS when you sign in with the same account on both devices. If the positions look different, check <strong>Settings → Sync listening</strong>.</p>
-    <p><strong>Using Files?</strong> Import the same recording on both devices, with the tracks in the same order. In a personal library, iCloud Drive can carry your place, bookmarks and playback preferences between them. The audio stays on each device. You’ll find the switch in <strong>Settings → iCloud Sync</strong>.</p>
+    <p><strong>Files and iCloud Library</strong> can sync your place and bookmarks for saved books. Import or download the same recording on both devices, with the tracks in the same order. Use the same Apple Account on both and turn on <strong>Settings → iCloud Sync</strong> in your personal or admin profile.</p>
+    <p>While you stream a prepared book, your place stays on that device. Download it to keep that progress with your saved copy. Use separate Apple Accounts for different listeners so personal sync keeps their places separate.</p>
   </details>
   <details>
     <summary>Will my book play on a flight?</summary>
-    <p>Anything you’ve imported from Files is already on your device. For Audiobookshelf, open the book and download it before you leave Wi-Fi. The download option depends on your library permissions.</p>
+    <p>Anything you’ve imported from Files is already on your device. For iCloud Library or Audiobookshelf, download the full book before you leave Wi-Fi. The download option depends on your library permissions.</p>
     <p>Taking your iPad? Save the book there too. Downloads stay on the device you used.</p>
   </details>
-  <details>
+  <details id="local-profiles">
     <summary>Can two people share an iPad without losing their place?</summary>
-    <p>Yes. For a Files library, choose <strong>Share this device</strong> during setup. If you started with <strong>Just me</strong>, you can add profiles later in Settings. Each listener gets a passcode and a place of their own in each book. Managed profiles keep their progress on that device.</p>
+    <p>Yes. For Files or iCloud Library, choose <strong>Settings → Set up shared profiles</strong>. Set an admin passcode, then use <strong>Manage Profiles → Add profile</strong> to give each listener a passcode and an age limit. Managed listeners keep their own progress and bookmarks on this device.</p>
+    <p>New books start private. In <strong>Review book ages</strong>, set a minimum age for each book you approve. An 8+ book appears for profiles with a limit of 8 or higher. They can stream prepared books. As admin, download other books before approving them. One saved copy works for everyone you approve.</p>
+    <p>Choose <strong>Private</strong> to withdraw approval, or <strong>Make Private</strong> if the book is unavailable. These limits apply inside Storywell. They don’t restrict access in Files.</p>
     <p>With Audiobookshelf, each listener uses their own server login.</p>
   </details>
   <details>
@@ -69,7 +96,7 @@ stylesheet: /assets/css/storywell.css
     <p>Storywell sends shared requests to the person who manages your collection. To borrow a book or place a hold, use your public library’s website or lending app.</p>
   </details>
   <details>
-    <summary>I got an invitation. Do I need another account?</summary>
+    <summary>I got a Shared Requests invitation. Do I need another account?</summary>
     <p>You can keep your Audiobookshelf login. Sign in to the same library over HTTPS, then open the private link and accept. Storywell uses your Apple Account for the invitation. Each person needs their own Apple Account with iCloud available.</p>
     <p>You can also skip the invitation and keep listening as usual.</p>
   </details>
