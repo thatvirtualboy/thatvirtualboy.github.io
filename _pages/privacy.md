@@ -5,7 +5,12 @@ permalink: /privacy
 comments: false
 ---
 
-Looking for the weather app? Read the [Skydex privacy policy](/skydex/privacy/).
+Choose your app to read its privacy information:
+
+- [Didly privacy and support](/didly#privacy)
+- [Hello There privacy policy](/hellothere#privacy-policy)
+- [Skydex privacy policy](/skydex/privacy/)
+- [Golden TCG privacy policy](#golden-tcg-privacy-policy)
 
 # Golden TCG Privacy Policy
 
