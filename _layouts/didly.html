@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfaf3">
+  <meta name="apple-itunes-app" content="app-id=6503087781">
+  {% seo %}
+  <link rel="icon" type="image/webp" href="/assets/studio/apps/didly/icon.webp">
+  <link rel="apple-touch-icon" href="/assets/studio/apps/didly/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/css/didly.css">
+  <script defer src="/assets/js/didly.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SoftwareApplication",
+    "name":"Didly – Done List & Task Log",
+    "alternateName":"Didly",
+    "description":{{ page.description | jsonify }},
+    "url":{{ page.url | absolute_url | jsonify }},
+    "image":{{ page.image.path | absolute_url | jsonify }},
+    "screenshot":[
+      {{ "/assets/studio/apps/didly/mac-today-dark.webp" | absolute_url | jsonify }},
+      {{ "/assets/studio/apps/didly/phone-today.webp" | absolute_url | jsonify }},
+      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-outer.webp" | absolute_url | jsonify }},"caption":"Today on the outer display of iPhone Duo, coming in 2027.1."},
+      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-inner.webp" | absolute_url | jsonify }},"caption":"Today on the inner display of iPhone Duo, coming in 2027.1."},
+      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-outer-highlights.webp" | absolute_url | jsonify }},"caption":"Highlights on the outer display of iPhone Duo, coming in 2027.1."},
+      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-inner-highlights.webp" | absolute_url | jsonify }},"caption":"Highlights on the inner display of iPhone Duo, coming in 2027.1."}
+    ],
+    "downloadUrl":{{ page.store | jsonify }},
+    "operatingSystem":["macOS","iOS","iPadOS"],
+    "applicationCategory":"ProductivityApplication",
+    "offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Five entries per day for free. An optional annual plan adds unlimited entries and logging reminders."},
+    "author":{"@type":"Organization","name":"rakTech LLC"}
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="icons">
+    <symbol id="apple" viewBox="0 0 24 24"><path fill="currentColor" d="M17.1 1c.07 1.27-.48 2.53-1.31 3.5-.82.96-2.15 1.68-3.49 1.58-.15-1.29.49-2.64 1.24-3.48C14.4 1.63 15.87 1.01 17.1 1ZM20.7 8.54c-.17.13-2.65 1.57-2.62 4.54.04 3.57 3.11 4.74 3.15 4.76-.04.1-.53 1.77-1.68 3.48-.99 1.45-2 2.62-3.53 2.64-1.48.03-1.98-.89-3.67-.89-1.7 0-2.26.87-3.65.92-1.48.05-2.65-1.42-3.66-2.85C3 18.2 1.45 12.87 3.53 9.27c1.02-1.79 2.87-2.92 4.89-2.95 1.47-.04 2.84.98 3.74.98.9 0 2.56-1.22 4.32-1.05 1.04.04 2.92.43 4.22 2.29Z"/></symbol>
+    <symbol id="done" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11" stroke="currentColor" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+  <header class="wrap">
+    <nav aria-label="Primary">
+      <a href="#main" class="brand"><img src="/assets/studio/apps/didly/icon.webp" width="49" height="49" alt="">Didly</a>
+      <a class="wide" href="#tour">Features</a>
+      <a class="wide" href="#iphone-duo">iPhone Duo preview</a>
+      <a class="wide" href="#help">FAQ</a>
+      <a class="wide" href="#privacy">Privacy</a>
+      <a href="{{ page.store }}" class="button small">Get Didly <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main id="main">{{ content }}</main>
+  <footer class="wrap">
+    <a href="https://thatvirtualboy.com/">Made by That Virtual Boy ↗</a>
+    <a href="https://www.youtube.com/watch?v=rM3u5qAuv9s">Mac walkthrough on YouTube ↗</a>
+    <a href="#privacy">Privacy</a>
+    <a id="terms" href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms</a>
+    <a href="mailto:support@raktech.app">Support</a>
+    <a href="/assets/apps/didly/PressKit.zip" download>Press kit</a>
+  </footer>
+</body>
+</html>

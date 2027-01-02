@@ -1,0 +1,145 @@
+{% assign media = "/assets/studio/apps/didly" %}
+<section class="hero wrap" aria-labelledby="headline">
+  <div class="pitch">
+    <h1 id="headline">You did more<br>than you <em>think.<svg viewBox="0 0 210 22" aria-hidden="true"><path d="M5 16Q80-1 203 8Q145 10 93 19" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></h1>
+    <p>Didly is a done list for your Mac menu bar and iPhone. Log what you finished in seconds and see where your week went.</p>
+    <a class="button" href="{{ page.store }}"><svg aria-hidden="true"><use href="#apple"/></svg>View on the App Store</a>
+    <p class="price">Start free on Mac, iPhone, and iPad</p>
+  </div>
+  <div class="demo">
+    <div class="stage">
+      <svg class="landscape" viewBox="0 0 620 554" aria-hidden="true" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#c6e2d8"/><stop offset=".59" stop-color="#ffedc4"/></linearGradient>
+          <linearGradient id="dusk" x2="0.3" y2="1"><stop stop-color="#497a65"/><stop offset="1" stop-color="#163c38"/></linearGradient>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h620v554H0z"/>
+        <circle fill="#ffda88" cx="479" cy="157" r="107"/>
+        <path fill="#f6f7de" opacity=".75" d="M420 150c37-1 37-22 67-18 20-51 69-42 85-13 42-6 47 31 83 31z"/>
+        <path fill="#bed5b7" d="M0 193Q112 188 213 263T434 252Q571 173 640 195V560H0"/>
+        <path fill="#8cbba2" d="M0 272Q30 240 216 322T597 226L640 204V557H0"/>
+        <path fill="#659c88" d="M0 404C126 321 232 437 375 370S607 269 620 269V558H0"/>
+        <path fill="url(#dusk)" d="M0 353C132 386 172 505 367 444Q544 382 620 405V560H0"/>
+        <path fill="#163e38" d="M0 536C168 443 264 507 396 470Q544 428 620 350V560H0"/>
+      </svg>
+      <div class="menubar" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><use href="#apple"/></svg><b>Finder</b><span>File</span><span>Edit</span>
+        <img src="{{ media }}/tray.png" alt="" width="18" height="18">
+        <svg viewBox="0 0 20 18"><path d="M1 6Q10-2 19 6M4.2 9Q10 4 15.8 9M7.2 12Q10 10 12.8 12" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="10" cy="15" r="1.3"/></svg>
+        <span>Fri Jan 1</span>
+      </div>
+      <div class="popover">
+        <img src="{{ media }}/mac-today-dark.webp" alt="Didly in the Mac menu bar with four tasks done and Finished the release notes ready to log" width="680" height="640" fetchpriority="high">
+        <img class="during" src="{{ media }}/mac-tick.webp" alt="" width="680" height="640">
+        <img class="after" src="{{ media }}/mac-goal.webp" alt="" width="680" height="640">
+      </div>
+      <div class="phone">
+        <img src="{{ media }}/phone-today.webp" alt="The same four entries and daily goal on iPhone" width="804" height="1748" fetchpriority="high">
+        <img class="after" src="{{ media }}/phone-goal.webp" alt="" width="804" height="1748">
+      </div>
+      <button hidden type="button" id="try"><svg aria-hidden="true"><use href="#done"/></svg><span>Finish the last task</span></button>
+      <span class="sr" role="status"></span>
+    </div>
+  </div>
+</section>
+
+<section id="tour" class="tour" aria-labelledby="tour-title">
+  <div class="wrap">
+    <div class="tour-copy">
+      <h2 id="tour-title">What went into <br>your <em>week?</em></h2>
+      <div class="slides">
+        <details name="screen" open data-show="insights">
+          <summary>See your progress</summary>
+          <p>Close the ring on your daily goal. Then look back at seven days of momentum, compare where you spent your time, and spot patterns across the last 60 days.</p>
+          <noscript><a href="{{ media }}/mac-insights.webp">View Mac Insights</a></noscript>
+        </details>
+        <details name="screen" data-show="activity">
+          <summary>Write your weekly update</summary>
+          <p>Pick a day to see what you finished. When Friday rolls around, export a date range as text, CSV, or JSON. Your accomplishments are ready for your next check-in.</p>
+          <noscript><a href="{{ media }}/mac-activity.webp">View Mac Activity</a></noscript>
+        </details>
+        <details name="screen" data-show="details">
+          <summary>Add the details on the go</summary>
+          <p>Log the walk home, the call you finally made, or the last fix before launch. Add a tag, record the time you spent, or adjust the date later on iPhone.</p>
+          <noscript><a href="{{ media }}/phone-details.webp">View iPhone editor</a></noscript>
+        </details>
+      </div>
+      <a class="text-link" href="/assets/apps/didly/PressKit.zip" download>Download the press kit (ZIP) ↓</a>
+    </div>
+    <div class="gallery">
+      <a data-screen="insights" href="{{ media }}/mac-insights.webp"><img width="1100" height="1600" loading="lazy" src="{{ media }}/mac-insights.webp" alt="Mac Insights with a 60-day activity grid and a seven-day momentum chart"></a>
+      <a data-screen="activity" hidden href="{{ media }}/mac-activity.webp"><img width="1100" height="1200" loading="lazy" src="{{ media }}/mac-activity.webp" alt="Mac Activity with four completed entries and a calendar date picker"></a>
+      <a data-screen="details" hidden href="{{ media }}/phone-details.webp"><img width="804" height="1748" loading="lazy" src="{{ media }}/phone-details.webp" alt="Editing an iPhone task with a completion date, duration, and Work tag"></a>
+    </div>
+  </div>
+</section>
+
+<section class="duo" id="iphone-duo" aria-labelledby="duo-release duo-title">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" id="duo-release">Didly on iPhone Duo <span>Coming in 2027.1</span></p>
+      <h2 id="duo-title">Your day and your <em>week.</em></h2>
+      <p class="description">You’ll be able to start an entry on the outer display and unfold iPhone Duo to see your weekly progress beside today’s list. Your draft will stay right where you left it.</p>
+      <a class="text-link" href="{{ page.store }}">Get the current version ↗</a>
+    </div>
+    <fieldset class="duo-preview">
+      <legend class="sr">Preview both iPhone Duo displays coming in 2027.1</legend>
+      <input class="sr" type="radio" name="duo" value="today" id="duo-today" checked>
+      <label for="duo-today">Today</label>
+      <input class="sr" type="radio" name="duo" value="highlights" id="duo-highlights">
+      <label for="duo-highlights">Highlights</label>
+      <div class="displays today">
+        <figure>
+          <a href="{{ media }}/duo-outer.webp"><img src="{{ media }}/duo-outer.webp" alt="Preview of today’s tasks and goal ring on iPhone Duo" width="1398" height="2034" loading="lazy"></a>
+          <figcaption>Outer display</figcaption>
+        </figure>
+        <figure>
+          <a href="{{ media }}/duo-inner.webp"><img src="{{ media }}/duo-inner.webp" alt="Preview of today’s list beside weekly progress on the unfolded iPhone Duo" width="2853" height="2007" loading="lazy"></a>
+          <figcaption>Inner display</figcaption>
+        </figure>
+      </div>
+      <div class="displays highlights">
+        <figure>
+          <a href="{{ media }}/duo-outer-highlights.webp"><img src="{{ media }}/duo-outer-highlights.webp" alt="A week of Highlights and a 60-day activity grid on the outer display" width="1398" height="2034" loading="lazy"></a>
+          <figcaption>Outer display</figcaption>
+        </figure>
+        <figure>
+          <a href="{{ media }}/duo-inner-highlights.webp"><img src="{{ media }}/duo-inner-highlights.webp" alt="Highlights beside the seven-day Momentum chart on the inner display" width="2853" height="2007" loading="lazy"></a>
+          <figcaption>Inner display</figcaption>
+        </figure>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<section class="wrap help" id="help" aria-labelledby="faq">
+  <div>
+    <h2 id="faq">Good to <em>know.</em></h2>
+    <a class="text-link" href="mailto:support@raktech.app">Email support ↗</a>
+  </div>
+  <div>
+    <details>
+      <summary>What’s a done list?</summary>
+      <p>A done list records the things you’ve finished, including the small jobs that never made it onto your calendar. On Mac, click Didly in the menu bar, type what you did, and press Return. You can also set a Quick Add keyboard shortcut.</p>
+    </details>
+    <details>
+      <summary>Is Didly free?</summary>
+      <p>You can log up to five tasks per day for free. The optional annual plan adds unlimited daily entries and reminders to log your progress.</p>
+    </details>
+    <details>
+      <summary>Does Didly sync across devices?</summary>
+      <p>Yes. With iCloud enabled, your task history syncs across Mac, iPhone, and iPad using the same Apple Account.</p>
+    </details>
+    <details>
+      <summary>Can I use Apple Reminders and Shortcuts?</summary>
+      <p>Turn on “Sync completed tasks from Apple Reminders” in Settings to bring finished reminders into Didly. With Apple Shortcuts, you can also log a task, record five minutes, or add an entry tagged Work or Personal.</p>
+    </details>
+  </div>
+</section>
+<section class="wrap privacy" id="privacy" aria-labelledby="privacy-title">
+  <h2 id="privacy-title">Privacy</h2>
+  <div>
+    <p>Your task history is stored on your device and syncs through your iCloud account when enabled. Didly uses <a href="https://telemetrydeck.com">TelemetryDeck</a> for app usage statistics and <a href="https://www.revenuecat.com">RevenueCat</a> to manage subscriptions.</p>
+    <p>Questions about your data? <a href="mailto:support@raktech.app">Email support@raktech.app</a>.</p>
+  </div>
+</section>
