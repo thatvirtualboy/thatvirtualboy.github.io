@@ -9,7 +9,7 @@
   {% include analytics.html %}
   <link rel="icon" type="image/webp" href="/assets/studio/apps/didly/icon.webp">
   <link rel="apple-touch-icon" href="/assets/studio/apps/didly/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/css/didly.css">
+  <link rel="stylesheet" href="/assets/css/didly.css?v=0e46aee621">
   <script defer src="/assets/js/didly.js"></script>
   <script type="application/ld+json">
   {
@@ -23,10 +23,10 @@
     "screenshot":[
       {{ "/assets/studio/apps/didly/mac-today-dark.webp" | absolute_url | jsonify }},
       {{ "/assets/studio/apps/didly/phone-today.webp" | absolute_url | jsonify }},
-      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-outer.webp" | absolute_url | jsonify }},"caption":"Today on the outer display of iPhone Duo, coming in 2027.1."},
-      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-inner.webp" | absolute_url | jsonify }},"caption":"Today on the inner display of iPhone Duo, coming in 2027.1."},
-      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-outer-highlights.webp" | absolute_url | jsonify }},"caption":"Highlights on the outer display of iPhone Duo, coming in 2027.1."},
-      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-inner-highlights.webp" | absolute_url | jsonify }},"caption":"Highlights on the inner display of iPhone Duo, coming in 2027.1."}
+      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-outer.webp" | absolute_url | append: "?v=6f8d6f3e3f" | jsonify }},"caption":"Today on the outer display of iPhone Duo, coming in 2027.1."},
+      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-inner.webp" | absolute_url | append: "?v=96fbc05412" | jsonify }},"caption":"Today on the inner display of iPhone Duo, coming in 2027.1."},
+      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-outer-highlights.webp" | absolute_url | append: "?v=2b3b90f5b6" | jsonify }},"caption":"Highlights on the outer display of iPhone Duo, coming in 2027.1."},
+      {"@type":"ImageObject","contentUrl":{{ "/assets/studio/apps/didly/duo-inner-highlights.webp" | absolute_url | append: "?v=b5d93eca81" | jsonify }},"caption":"Highlights on the inner display of iPhone Duo, coming in 2027.1."}
     ],
     "downloadUrl":{{ page.store | jsonify }},
     "operatingSystem":["macOS","iOS","iPadOS"],
